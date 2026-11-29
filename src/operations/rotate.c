@@ -6,7 +6,7 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:14:50 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/27 16:49:20 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/11/29 14:41:43 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,6 @@ static int	handle_rotate(t_stack *stack)
 
 int	rotate(t_stack *stack_a, t_stack *stack_b, t_operation op)
 {
-	if (!stack_a || !stack_b)
-		return (0);
 	if (op == RA)
 		return (handle_rotate(stack_a));
 	else if (op == RB)

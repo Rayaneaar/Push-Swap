@@ -6,7 +6,7 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 13:15:05 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/27 16:50:31 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/11/29 20:09:47 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #ifndef PUSH_SWAP_H
@@ -56,16 +56,22 @@ typedef struct s_hist
 	t_node			*head;
 	t_node			*tail;
 	size_t			count;
-	/* for --bench its an array from 0->10 you access by the enum increment  */
 	size_t			per_op[11];
 }					t_hist;
 
-// operetions functions
+// Operetions functions
 int					push(t_stack *stack_a, t_stack *stack_b, t_operation op);
 int					swap(t_stack *stack_a, t_stack *stack_b, t_operation op);
 int					rotate(t_stack *stack_a, t_stack *stack_b, t_operation op);
 int					reverse_rotate(t_stack *stack_a, t_stack *stack_b,
 						t_operation op);
+
+// Sorting functions
+void				selection_sort(t_stack *stack_a, t_stack *stack_b);
+// Sorting utils
+int					is_sorted(t_stack *stack);
+int					is_empty(t_stack *stack);
+
 // Parser functions
 int					ft_isspace(int c);
 int					validate_number(long n);

@@ -6,10 +6,11 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:02:47 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/27 16:50:42 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/11/29 20:19:41 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "ft_printf.h"
 #include "push_swap.h"
 
 int	main(int ac, char **av)
@@ -33,20 +34,20 @@ int	main(int ac, char **av)
 		}
 		i++;
 	}
-	push(&stack_a, &stack_b, PB);
-	push(&stack_a, &stack_b, PB);
-	push(&stack_a, &stack_b, PB);
-	ft_printf("\n========== BEFORE ROTATE (RA) ==========\n");
-	ft_printf("\n--- STACK A ---\n");
+	ft_printf("\nSTACK A\n");
 	print_stack(stack_a);
-	ft_printf("\n--- STACK B ---\n");
+	ft_printf("\n***********************\n");
+	ft_printf("\nSTACK B\n");
 	print_stack(stack_b);
-	reverse_rotate(&stack_a, &stack_b, RRR);
-	ft_printf("\n========== AFTER ROTATE (RA) ==========\n");
-	ft_printf("\n--- STACK A ---\n");
+	ft_printf("\n***********************\n");
+	ft_printf("\nAFTER THE SORTING\n");
+	selection_sort(&stack_a, &stack_b);
+	ft_printf("\nSTACK A\n");
 	print_stack(stack_a);
-	ft_printf("\n--- STACK B ---\n");
+	ft_printf("\n***********************\n");
+	ft_printf("\nSTACK B\n");
 	print_stack(stack_b);
+	ft_printf("\n***********************\n");
 	ft_node_clear(&stack_a);
 	ft_node_clear(&stack_b);
 	return (0);
