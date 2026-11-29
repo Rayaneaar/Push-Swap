@@ -6,11 +6,10 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:02:47 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/29 20:19:41 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/11/29 20:23:18 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
 #include "push_swap.h"
 
 int	main(int ac, char **av)

@@ -6,7 +6,7 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:14:50 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/29 14:41:43 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/11/29 20:26:57 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,11 @@ int	rotate(t_stack *stack_a, t_stack *stack_b, t_operation op)
 	else if (op == RB)
 		return (handle_rotate(stack_b));
 	else if (op == RR)
-		return (handle_rotate(stack_b) | handle_rotate(stack_a));
+	{
+		handle_rotate(stack_a);
+		handle_rotate(stack_b);
+		return (1);
+	}
 	else
 		return (0);
 }

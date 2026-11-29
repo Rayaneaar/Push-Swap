@@ -6,7 +6,7 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:57:15 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/29 20:13:16 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/11/29 20:29:22 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ int	is_sorted(t_stack *stack)
 	}
 	return (1);
 }
+
 int	is_empty(t_stack *stack)
 {
 	return (!stack || !stack->head);

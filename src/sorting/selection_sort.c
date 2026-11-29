@@ -6,7 +6,7 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:22:23 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/29 20:17:39 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/11/29 20:28:47 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,12 +94,6 @@ void	selection_sort(t_stack *stack_a, t_stack *stack_b)
 
 	if (!stack_a || !stack_b || is_sorted(stack_a))
 		return ;
-	if (stack_a->size == 2)
-	{
-		if (stack_a->head->value > stack_a->tail->value)
-			swap(stack_a, stack_b, SA);
-		return ;
-	}
 	while (stack_a->size > 2)
 	{
 		min_pos = find_min(stack_a, &min_value);
