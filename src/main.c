@@ -40,7 +40,7 @@ int	main(int ac, char **av)
 	print_stack(stack_b);
 	ft_printf("\n***********************\n");
 	ft_printf("\nAFTER THE SORTING\n");
-	selection_sort(&stack_a, &stack_b);
+	sort_three(&stack_a);
 	ft_printf("\nSTACK A\n");
 	print_stack(stack_a);
 	ft_printf("\n***********************\n");

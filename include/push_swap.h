@@ -68,6 +68,7 @@ int					reverse_rotate(t_stack *stack_a, t_stack *stack_b,
 
 // Sorting functions
 void				selection_sort(t_stack *stack_a, t_stack *stack_b);
+void				sort_three(t_stack *stack_a);
 // Sorting utils
 int					is_sorted(t_stack *stack);
 int					is_empty(t_stack *stack);
