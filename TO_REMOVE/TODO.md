@@ -27,10 +27,10 @@
 
 ## 5. Program Options & Output
 - [ ] Implement --simple, --medium, and --complex.
-- [ ] Separate operation logic from printing.
-- [ ] Print operations that sort A in ascending order (smallest on top).
-- [ ] Produce no output when there are no arguments.
-- [ ] Produce no output when input is already sorted.
+- [x] Separate operation logic from printing.
+- [x] Print operations that sort A in ascending order (smallest on top).
+- [x] Produce no output when there are no arguments.
+- [x] Produce no output when input is already sorted.
 
 ## 6. Benchmark Mode (--bench)
 - [ ] Implement the optional --bench flag.
