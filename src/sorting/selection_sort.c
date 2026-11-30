@@ -94,7 +94,7 @@ void	selection_sort(t_stack *stack_a, t_stack *stack_b)
 
 	if (!stack_a || !stack_b || is_sorted(stack_a))
 		return ;
-	while (stack_a->size > 2)
+	while (stack_a->size > 3)
 	{
 		min_pos = find_min(stack_a, &min_value);
 		if (min_pos == -1)
@@ -102,11 +102,8 @@ void	selection_sort(t_stack *stack_a, t_stack *stack_b)
 		rotation_to_top(stack_a, min_pos, min_value);
 		push(stack_a, stack_b, PB);
 	}
-	if (stack_a->size == 2)
-	{
-		if (stack_a->head->value > stack_a->tail->value)
-			swap(stack_a, stack_b, SA);
-	}
+	if (stack_a->size == 3)
+		sort_three(stack_a);
 	while (!is_empty(stack_b))
 		push(stack_a, stack_b, PA);
 }

@@ -1,0 +1,4 @@
+-- selection sort optimisation to reduce operations
+    - keep 3 numbers on the a stack and use sort_three (2 operations max) then pa everything back
+    - use max and min instead of only min
+
