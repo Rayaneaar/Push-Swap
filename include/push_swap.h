@@ -6,7 +6,7 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 13:15:05 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/29 20:09:47 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/11/30 17:03:59 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #ifndef PUSH_SWAP_H
@@ -18,17 +18,17 @@
 
 typedef struct s_node
 {
-	int				value;
-	struct s_node	*next;
-	struct s_node	*prev;
-}					t_node;
+	int						value;
+	struct s_node			*next;
+	struct s_node			*prev;
+}							t_node;
 
 typedef struct s_stack
 {
-	t_node			*head;
-	t_node			*tail;
-	int				size;
-}					t_stack;
+	t_node					*head;
+	t_node					*tail;
+	int						size;
+}							t_stack;
 
 typedef enum e_operation
 {
@@ -43,54 +43,67 @@ typedef enum e_operation
 	RRA,
 	RRB,
 	RRR
-}					t_operation;
+}							t_operation;
 
 typedef struct s_history_node
 {
-	t_operation		op;
-	struct s_node	*next;
-}					t_history_node;
+	t_operation				op;
+	struct s_history_node	*next;
+}							t_history_node;
 
 typedef struct s_hist
 {
-	t_node			*head;
-	t_node			*tail;
-	size_t			count;
-	size_t			per_op[11];
-}					t_hist;
+	t_history_node			*head;
+	t_history_node			*tail;
+	size_t					count;
+	size_t					per_op[11];
+}							t_hist;
 
 // Operetions functions
-int					push(t_stack *stack_a, t_stack *stack_b, t_operation op);
-int					swap(t_stack *stack_a, t_stack *stack_b, t_operation op);
-int					rotate(t_stack *stack_a, t_stack *stack_b, t_operation op);
-int					reverse_rotate(t_stack *stack_a, t_stack *stack_b,
-						t_operation op);
+int							push(t_stack *stack_a, t_stack *stack_b,
+								t_operation op, t_hist *history);
+int							swap(t_stack *stack_a, t_stack *stack_b,
+								t_operation op, t_hist *history);
+int							rotate(t_stack *stack_a, t_stack *stack_b,
+								t_operation op, t_hist *history);
+int							reverse_rotate(t_stack *stack_a, t_stack *stack_b,
+								t_operation op, t_hist *history);
 
 // Sorting functions
-void				selection_sort(t_stack *stack_a, t_stack *stack_b);
-void				sort_three(t_stack *stack_a);
+void						selection_sort(t_stack *stack_a, t_stack *stack_b,
+								t_hist *history);
+void						sort_three(t_stack *stack_a, t_stack *stack_b,
+								t_hist *history);
 // Sorting utils
-int					is_sorted(t_stack *stack);
-int					is_empty(t_stack *stack);
+int							is_sorted(t_stack *stack);
+int							is_empty(t_stack *stack);
 
 // Parser functions
-int					ft_isspace(int c);
-int					validate_number(long n);
-int					is_dup(t_stack *stack, int c);
-int					get_number(char *str, int *j, int *success);
-int					parser(t_stack *stack, char *argument);
+int							ft_isspace(int c);
+int							validate_number(long n);
+int							is_dup(t_stack *stack, int c);
+int							get_number(char *str, int *j, int *success);
+int							parser(t_stack *stack, char *argument);
 
 // Node functions
-void				ft_node_clear(t_stack *stack);
-void				add_back(t_stack *stack, t_node *new_node);
-void				add_front(t_stack *stack, t_node *new_node);
-t_node				*create_new_node(int value);
+void						node_clear(t_stack *stack);
+void						add_back(t_stack *stack, t_node *new_node);
+void						add_front(t_stack *stack, t_node *new_node);
+t_node						*create_new_node(int value);
 
 // stack functions
-void				print_stack(t_stack stack);
-void				init_stack(t_stack *stack);
+void						print_stack(t_stack stack);
+void						init_stack(t_stack *stack);
 
 // utils functions
-int					handle_error(int *error);
+int							handle_error(int *error);
 
+// History functions
+void						print_moves(t_hist *history);
+void						history_clear(t_hist *history);
+void						history_init(t_hist *history);
+t_history_node				*create_history_node(t_operation op);
+void						add_back_history(t_hist *history,
+								t_history_node *new_node);
+int							record_move(t_hist *history, t_operation move);
 #endif

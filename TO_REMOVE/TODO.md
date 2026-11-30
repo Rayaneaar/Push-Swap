@@ -13,7 +13,7 @@
 - [x] Test all stack operations.
 
 ## 3. Sorting Algorithms
-- [ ] Implement Simple strategy — O(n²).
+- [x] Implement Simple strategy — O(n²).
 - [ ] Implement Medium strategy — O(n√n).
 - [ ] Implement Complex strategy — O(n log n).
 - [ ] Test each strategy independently.

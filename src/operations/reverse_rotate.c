@@ -6,7 +6,7 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:27:42 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/29 20:27:01 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/11/30 17:03:08 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,14 +26,22 @@ static int	handle_reverse_rotate(t_stack *stack)
 	return (1);
 }
 
-int	reverse_rotate(t_stack *stack_a, t_stack *stack_b, t_operation op)
+int	reverse_rotate(t_stack *stack_a, t_stack *stack_b, t_operation op,
+		t_hist *history)
 {
 	if (op == RRA)
+	{
+		record_move(history, op);
 		return (handle_reverse_rotate(stack_a));
+	}
 	else if (op == RRB)
+	{
+		record_move(history, op);
 		return (handle_reverse_rotate(stack_b));
+	}
 	else if (op == RRR)
 	{
+		record_move(history, op);
 		handle_reverse_rotate(stack_a);
 		handle_reverse_rotate(stack_b);
 		return (1);

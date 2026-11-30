@@ -6,7 +6,7 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:22:23 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/29 20:28:47 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/11/30 17:04:13 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,8 @@ static int	find_min(t_stack *stack, int *min_value)
 	return (min_pos);
 }
 
-static void	rotation_to_top(t_stack *stack_a, int pos, int min_value)
+static void	rotation_to_top(t_stack *stack_a, int pos, int min_value,
+		t_hist *history)
 {
 	int			tail_distance;
 	int			head_distance;
@@ -80,14 +81,14 @@ static void	rotation_to_top(t_stack *stack_a, int pos, int min_value)
 	while (stack_a->head->value != min_value)
 	{
 		if (move == RA)
-			rotate(stack_a, NULL, move);
+			rotate(stack_a, NULL, move, history);
 		else
-			reverse_rotate(stack_a, NULL, move);
+			reverse_rotate(stack_a, NULL, move, history);
 	}
 	return ;
 }
 
-void	selection_sort(t_stack *stack_a, t_stack *stack_b)
+void	selection_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 {
 	int	min_value;
 	int	min_pos;
@@ -99,11 +100,11 @@ void	selection_sort(t_stack *stack_a, t_stack *stack_b)
 		min_pos = find_min(stack_a, &min_value);
 		if (min_pos == -1)
 			return ;
-		rotation_to_top(stack_a, min_pos, min_value);
-		push(stack_a, stack_b, PB);
+		rotation_to_top(stack_a, min_pos, min_value, history);
+		push(stack_a, stack_b, PB, history);
 	}
 	if (stack_a->size == 3)
-		sort_three(stack_a);
+		sort_three(stack_a, stack_b, history);
 	while (!is_empty(stack_b))
-		push(stack_a, stack_b, PA);
+		push(stack_a, stack_b, PA, history);
 }

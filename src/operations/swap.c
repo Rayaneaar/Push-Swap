@@ -6,7 +6,7 @@
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:17:20 by raaribou          #+#    #+#             */
-/*   Updated: 2026/11/29 20:27:38 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/11/30 17:01:08 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,16 +24,23 @@ static int	swap_handler(t_stack *stack)
 	return (1);
 }
 
-int	swap(t_stack *stack_a, t_stack *stack_b, t_operation op)
+int	swap(t_stack *stack_a, t_stack *stack_b, t_operation op, t_hist *history)
 {
 	if (!stack_a || !stack_b)
 		return (0);
 	if (op == SA)
+	{
+		record_move(history, op);
 		return (swap_handler(stack_a));
+	}
 	else if (op == SB)
+	{
+		record_move(history, op);
 		return (swap_handler(stack_b));
+	}
 	else if (op == SS)
 	{
+		record_move(history, op);
 		swap_handler(stack_a);
 		swap_handler(stack_b);
 		return (1);

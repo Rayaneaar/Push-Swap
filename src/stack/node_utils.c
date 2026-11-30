@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_utils.c                                      :+:      :+:    :+:   */
+/*   node_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 20:52:05 by raaribou          #+#    #+#             */
-/*   Updated: 2026/11/26 21:01:00 by raaribou         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:12:46 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_node_clear(t_stack *stack)
+void	node_clear(t_stack *stack)
 {
 	t_node	*next_node;
 	t_node	*current;
@@ -26,9 +26,7 @@ void	ft_node_clear(t_stack *stack)
 		free(current);
 		current = next_node;
 	}
-	stack->head = NULL;
-	stack->tail = NULL;
-	stack->size = 0;
+	*stack = (t_stack){0};
 }
 
 void	add_back(t_stack *stack, t_node *new_node)

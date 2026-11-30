@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_utils.c                                     :+:      :+:    :+:   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 20:54:19 by raaribou          #+#    #+#             */
-/*   Updated: 2026/11/26 21:00:58 by raaribou         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:05:01 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,8 @@
 
 void	init_stack(t_stack *stack)
 {
-	stack->head = NULL;
-	stack->tail = NULL;
-	stack->size = 0;
+	*stack = (t_stack){0};
 }
-
 void	print_stack(t_stack stack)
 {
 	t_node	*cur;

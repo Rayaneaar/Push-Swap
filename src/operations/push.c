@@ -6,7 +6,7 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 20:27:48 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/29 20:27:44 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/11/30 17:00:13 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,14 +31,20 @@ static int	push_handler(t_stack *from_s, t_stack *to_s)
 	return (1);
 }
 
-int	push(t_stack *stack_a, t_stack *stack_b, t_operation op)
+int	push(t_stack *stack_a, t_stack *stack_b, t_operation op, t_hist *history)
 {
 	if (!stack_a || !stack_b)
 		return (0);
 	if (op == PA)
+	{
+		record_move(history, op);
 		return (push_handler(stack_b, stack_a));
+	}
 	else if (op == PB)
+	{
+		record_move(history, op);
 		return (push_handler(stack_a, stack_b));
+	}
 	else
 		return (0);
 	return (1);

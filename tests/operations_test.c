@@ -55,16 +55,17 @@ static int	check_stack(t_stack *stack, const int *expected, int size)
 	return (1);
 }
 
-static void	execute_operation(t_stack *a, t_stack *b, t_operation op)
+static void	execute_operation(t_stack *a, t_stack *b, t_operation op,
+		t_hist *history)
 {
 	if (op == SA || op == SB || op == SS)
-		swap(a, b, op);
+		swap(a, b, op, history);
 	else if (op == PA || op == PB)
-		push(a, b, op);
+		push(a, b, op, history);
 	else if (op == RA || op == RB || op == RR)
-		rotate(a, b, op);
+		rotate(a, b, op, history);
 	else if (op == RRA || op == RRB || op == RRR)
-		reverse_rotate(a, b, op);
+		reverse_rotate(a, b, op, history);
 }
 
 static void	run_test(char *name, t_operation op, const int *a_values,
@@ -73,21 +74,24 @@ static void	run_test(char *name, t_operation op, const int *a_values,
 {
 	t_stack	a;
 	t_stack	b;
+	t_hist	history;
 	int		success;
 
 	init_stack(&a);
 	init_stack(&b);
+	history_init(&history);
 	if (!load_stack(&a, a_values, a_size) || !load_stack(&b, b_values, b_size))
 	{
-		ft_node_clear(&a);
-		ft_node_clear(&b);
+		node_clear(&a);
+		node_clear(&b);
 		ft_printf("FAIL: %s (allocation failed)\n", name);
 		g_failed++;
 		return ;
 	}
-	execute_operation(&a, &b, op);
+	execute_operation(&a, &b, op, &history);
 	success = check_stack(&a, expected_a, expected_a_size) && check_stack(&b,
-			expected_b, expected_b_size);
+			expected_b, expected_b_size) && history.count == 1
+		&& history.head->op == op;
 	if (success)
 	{
 		ft_printf("PASS: %s\n", name);
@@ -102,8 +106,9 @@ static void	run_test(char *name, t_operation op, const int *a_values,
 		print_stack(b);
 		g_failed++;
 	}
-	ft_node_clear(&a);
-	ft_node_clear(&b);
+	node_clear(&a);
+	node_clear(&b);
+	history_clear(&history);
 }
 
 int	main(void)
