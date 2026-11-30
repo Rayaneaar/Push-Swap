@@ -20,7 +20,7 @@ void	history_init(t_hist *history)
 void	print_moves(t_hist *history)
 {
 	const char		*g_operations[11] = {"sa", "sb", "ss", "pa", "pb", "ra",
-				"rb", "rr", "rra", "rrb", "rrr"};
+		"rb", "rr", "rra", "rrb", "rrr"};
 	t_history_node	*curr;
 
 	curr = history->head;
@@ -50,6 +50,7 @@ void	history_clear(t_hist *history)
 // 1- create node
 // 2- add back to history
 // 3- update history struct (count++,per_op[move]++)
+
 int	record_move(t_hist *history, t_operation move)
 {
 	t_history_node	*new_node;
@@ -62,6 +63,7 @@ int	record_move(t_hist *history, t_operation move)
 	history->per_op[move]++;
 	return (1);
 }
+
 t_history_node	*create_history_node(t_operation op)
 {
 	t_history_node	*new_node;
