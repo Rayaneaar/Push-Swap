@@ -24,7 +24,7 @@ void	print_stack(t_stack stack)
 	cur = stack.head;
 	while (cur)
 	{
-		ft_printf("%d rank=> %d\n", cur->value, cur->rank);
+		ft_printf("%d\n", cur->value);
 		cur = cur->next;
 	}
 }

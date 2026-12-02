@@ -53,3 +53,34 @@ void	set_rank(t_stack *stack)
 		current = current->next;
 	}
 }
+
+int	sqroot(int n)
+{
+	int	i;
+
+	i = 1;
+	while (i <= n)
+	{
+		if (i * i >= n)
+			return (i);
+		i++;
+	}
+	return (-1);
+}
+
+int	get_index(t_stack *stack, t_node *node)
+{
+	t_node	*current;
+	int		index;
+
+	current = stack->head;
+	index = 0;
+	while (current)
+	{
+		if (current->value == node->value)
+			return (index);
+		index++;
+		current = current->next;
+	}
+	return (-1);
+}

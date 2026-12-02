@@ -28,22 +28,6 @@ static t_node	*get_smallest(t_stack *stack_a)
 	return (smallest);
 }
 
-static int	get_index(t_stack *stack, t_node *node)
-{
-	t_node	*current;
-	int		index;
-
-	current = stack->head;
-	index = 0;
-	while (current)
-	{
-		if (current->value == node->value)
-			return (index);
-		index++;
-		current = current->next;
-	}
-	return (-1);
-}
 static void	exec_op(t_stack *stack_a, t_stack *stack_b, t_operation OP,
 		t_hist *history, t_node *target)
 {
