@@ -49,6 +49,7 @@ int	main(int ac, char **av)
 
 
 
+
 	// push(&stack_a, &stack_b, PB);
 	// push(&stack_a, &stack_b, PB);
 	// push(&stack_a, &stack_b, PB);
