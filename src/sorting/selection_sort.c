@@ -6,37 +6,11 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:22:23 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/30 17:04:13 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/12/02 20:09:53 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-// selection_sort(a, b)
-
-// 1- if a is already sorted: return (print nothing)
-// 2- if size of a is 2 and top > second: sa, return
-
-// 3- while size of a > 2:
-//      find the position of the min in a (0 = top)
-//          walk the list with a pointer
-//          keep the smallest value and its position
-//      choose the direction (compare distance from head and from tail):
-//          pos <= size / 2  -> ra, repeated pos times
-//          else             -> rra, repeated (size - pos) times
-//      now the min is on top: pb
-
-// 4- a has 2 elements left: if top > second: sa
-
-// 5- pa until b is empty
-
-// b is empty and a is sorted at the end
-
-// functions :
-// is_sorted(a)
-// min_pos(a)
-// rotate_to_top(a, pos)   -> calls ra or rra in a loop
-// selection_sort(a, b)
 
 static int	find_min(t_stack *stack, int *min_value)
 {

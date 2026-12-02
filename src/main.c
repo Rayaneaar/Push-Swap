@@ -13,12 +13,39 @@
 #include "push_swap.h"
 #include <stdio.h>
 
+double	ft_disorder(t_stack *stack_a)
+{
+	int		mistakes;
+	int		total_pairs;
+	t_node	*i;
+	t_node	*j;
+
+	mistakes = 0;
+	total_pairs = 0;
+	i = stack_a->head;
+	while (i)
+	{
+		j = i->next;
+		while (j)
+		{
+			total_pairs++;
+			if (i->value > j->value)
+				mistakes++;
+			j = j->next;
+		}
+		i = i->next;
+	}
+	if (total_pairs == 0)
+		return (0);
+	return ((double)mistakes / total_pairs);
+}
 int	main(int ac, char **av)
 {
 	int		i;
 	t_stack	stack_a;
 	t_stack	stack_b;
 	t_hist	history;
+	double	disorder;
 
 	history_init(&history);
 	if (ac < 2)
@@ -36,8 +63,17 @@ int	main(int ac, char **av)
 		}
 		i++;
 	}
-	// TODO: Run your tests here (PLEASE NO CONFLIT)
-	printf("%f", disorder(&stack_a));
+	// TODO : PUT IN A FILE MAKE IT PRETTY
+	set_rank(&stack_a);
+	disorder = ft_disorder(&stack_a);
+	if (disorder < 0.2)
+		selection_sort(&stack_a, &stack_b, &history);
+	else if (disorder < 0.5)
+		redix_sort(&stack_a, &stack_b, &history);
+	else
+		redix_sort(&stack_a, &stack_b, &history);
+	print_moves(&history);
+	history_clear(&history);
 	node_clear(&stack_a);
 	node_clear(&stack_b);
 	return (0);
