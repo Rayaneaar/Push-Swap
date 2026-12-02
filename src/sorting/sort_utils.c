@@ -32,3 +32,24 @@ int	is_empty(t_stack *stack)
 {
 	return (!stack || !stack->head);
 }
+
+// set ranks for all node so the biggest node gets the biggest rank
+// and smallest gets the smallest ranks
+void	set_rank(t_stack *stack)
+{
+	t_node	*current;
+	t_node	*target;
+
+	current = stack->head;
+	while (current)
+	{
+		target = stack->head;
+		while (target)
+		{
+			if (current->value > target->value)
+				current->rank++;
+			target = target->next;
+		}
+		current = current->next;
+	}
+}

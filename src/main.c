@@ -10,6 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "ft_printf.h"
 #include "push_swap.h"
 
 int	main(int ac, char **av)
@@ -35,7 +36,10 @@ int	main(int ac, char **av)
 		}
 		i++;
 	}
-	selection_sort(&stack_a, &stack_b, &history);
+	// ft_printf("STACK A BEFORE\n");
+	ft_printf("RANK \n");
+	set_rank(&stack_a);
+	print_stack(stack_a);
 	print_moves(&history);
 	history_clear(&history);
 	node_clear(&stack_a);

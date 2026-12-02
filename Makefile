@@ -26,6 +26,10 @@ $(NAME) : $(LIBFT) $(OBJS)
 %.o : %.c $(HEADERS)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
+#TODO: for debuggin using fsanitize or gdb
+debug:
+	$(MAKE) fclean
+	$(MAKE) $(NAME) CFLAGS="$(CFLAGS) -g3 -fsanitize=address,undefined -fno-omit-frame-pointer"
 clean : 
 	rm -f $(OBJS)
 	$(MAKE) -C $(LIBFT_DIR) clean 

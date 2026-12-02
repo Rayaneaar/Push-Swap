@@ -19,6 +19,7 @@
 typedef struct s_node
 {
 	int						value;
+	int						rank;
 	struct s_node			*next;
 	struct s_node			*prev;
 }							t_node;
@@ -77,6 +78,7 @@ void						sort_three(t_stack *stack_a, t_stack *stack_b,
 // Sorting utils
 int							is_sorted(t_stack *stack);
 int							is_empty(t_stack *stack);
+void	set_rank(t_stack *stack);
 
 // Parser functions
 int							ft_isspace(int c);
