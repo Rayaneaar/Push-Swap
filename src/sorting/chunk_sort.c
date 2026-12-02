@@ -36,14 +36,16 @@ void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 	t_node		*current;
 	int			index;
 	t_operation	move;
+	int			max_end;
 
+	max_end = stack_a->size - 1;
 	chunks = sqroot(stack_a->size);
 	chunk_size = (stack_a->size + chunks - 1) / chunks;
 	end = chunk_size - 1;
 	start = 0;
 	set_rank(stack_a);
 	found = false;
-	while (stack_a->size > 0)
+	while (stack_a->size > 0 && start <= max_end)
 	{
 		found = false;
 		current = stack_a->head;
@@ -65,22 +67,30 @@ void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 		{
 			start += chunk_size;
 			end += chunk_size;
+			if (end > max_end)
+				end = max_end;
 		}
 	}
-	current = stack_b->head;
 	while (stack_b->size > 0)
 	{
-		if (!current)
-			current = stack_b->head;
-		if (current->rank == end)
+		current = stack_b->head;
+		while (current && current->rank != end)
 		{
-			index = get_index(stack_b, current);
-			if (index < stack_b->size / 2)
-				move = RB;
+			current = current->next;
+		}
+		if (!current)
+			break ;
+		index = get_index(stack_b, current);
+		if (index < stack_b->size / 2)
+			move = RB;
+		else
+			move = RRB;
+		while (stack_b->head->rank != end)
+		{
+			if (move == RB)
+				rotate(stack_a, stack_b, RB, history);
 			else
-				move = RRB;
-			while (stack_b->head->rank != current->rank)
-				rotate(stack_a, stack_b, move, history);
+				reverse_rotate(stack_a, stack_b, RRB, history);
 		}
 		push(stack_a, stack_b, PA, history);
 		end--;

@@ -37,5 +37,10 @@ int	main(int ac, char **av)
 		i++;
 	}
 	// TODO: Run your tests here (PLEASE NO CONFLIT)
+	chunk_sort(&stack_a, &stack_b, &history);
+	print_moves(&history);
+	history_clear(&history);
+	node_clear(&stack_a);
+	node_clear(&stack_b);
 	return (0);
 }
