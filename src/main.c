@@ -10,6 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "ft_printf.h"
 #include "push_swap.h"
 
 int	main(int ac, char **av)
@@ -35,10 +36,29 @@ int	main(int ac, char **av)
 		}
 		i++;
 	}
-	selection_sort(&stack_a, &stack_b, &history);
+	// ft_printf("STACK A BEFORE\n");
+	ft_printf("RANK \n");
+	set_rank(&stack_a);
+	print_stack(stack_a);
 	print_moves(&history);
 	history_clear(&history);
 	node_clear(&stack_a);
 	node_clear(&stack_b);
+	// push(&stack_a, &stack_b, PB);
+	// push(&stack_a, &stack_b, PB);
+	// push(&stack_a, &stack_b, PB);
+	ft_printf("\n========== BEFORE ROTATE (RA) ==========\n");
+	ft_printf("\n--- STACK A ---\n");
+	print_stack(stack_a);
+	ft_printf("\n--- STACK B ---\n");
+	print_stack(stack_b);
+	swap(&stack_a, &stack_b, SA);
+	ft_printf("\n========== AFTER SWAP ==========\n");
+	ft_printf("\n--- STACK A ---\n");
+	print_stack(stack_a);
+	ft_printf("\n--- STACK B ---\n");
+	print_stack(stack_b);
+	ft_node_clear(&stack_a);
+	ft_node_clear(&stack_b);
 	return (0);
 }

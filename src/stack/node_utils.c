@@ -65,6 +65,7 @@ t_node	*create_new_node(int value)
 	if (!new_node)
 		return (NULL);
 	new_node->value = value;
+	new_node->rank = 0;
 	new_node->next = NULL;
 	new_node->prev = NULL;
 	return (new_node);
