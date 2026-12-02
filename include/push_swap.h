@@ -79,7 +79,12 @@ void						sort_three(t_stack *stack_a, t_stack *stack_b,
 // Sorting utils
 int							is_sorted(t_stack *stack);
 int							is_empty(t_stack *stack);
-void	set_rank(t_stack *stack);
+void							set_rank(t_stack *stack);
+int							sqroot(int n);
+int							get_index(t_stack *stack , t_node *node);
+
+
+void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history);
 
 // Parser functions
 int							ft_isspace(int c);

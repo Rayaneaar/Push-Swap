@@ -41,8 +41,11 @@ int	main(int ac, char **av)
 	// ft_printf("STACK A BEFORE\n");
 	ft_printf("RANK \n");
 	set_rank(&stack_a);
+	ft_printf("STACK A BEFORE\n");
 	print_stack(stack_a);
-	print_moves(&history);
+	chunk_sort(&stack_a, &stack_b, &history);
+	ft_printf("STACK A AFTER\n");
+	// print_moves(&history);
 	history_clear(&history);
 	node_clear(&stack_a);
 	node_clear(&stack_b);
@@ -58,13 +61,10 @@ int	main(int ac, char **av)
 	print_stack(stack_a);
 	ft_printf("\n--- STACK B ---\n");
 	print_stack(stack_b);
-	swap(&stack_a, &stack_b, SA);
 	ft_printf("\n========== AFTER SWAP ==========\n");
 	ft_printf("\n--- STACK A ---\n");
 	print_stack(stack_a);
 	ft_printf("\n--- STACK B ---\n");
 	print_stack(stack_b);
-	ft_node_clear(&stack_a);
-	ft_node_clear(&stack_b);
 	return (0);
 }
