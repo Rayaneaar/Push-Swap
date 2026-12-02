@@ -6,7 +6,7 @@
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:37:18 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/01 16:37:28 by raaribou         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:56:26 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,6 @@ void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 	chunk_size = (stack_a->size + chunks - 1) / chunks;
 	end = chunk_size - 1;
 	start = 0;
-	set_rank(stack_a);
 	found = false;
 	while (stack_a->size > 0)
 	{
