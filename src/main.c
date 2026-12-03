@@ -66,9 +66,9 @@ int	main(int ac, char **av)
 	// TODO : PUT IN A FILE MAKE IT PRETTY
 	set_rank(&stack_a);
 	disorder = ft_disorder(&stack_a);
-	if (disorder < 0.2)
+	if (disorder <= 0.2)
 		selection_sort(&stack_a, &stack_b, &history);
-	else if (disorder < 0.5)
+	else if (disorder <= 0.5)
 		chunk_sort(&stack_a, &stack_b, &history);
 	else
 		radix_sort(&stack_a, &stack_b, &history);
