@@ -63,18 +63,4 @@ int	main(int ac, char **av)
 		}
 		i++;
 	}
-	// TODO : PUT IN A FILE MAKE IT PRETTY
-	set_rank(&stack_a);
-	disorder = ft_disorder(&stack_a);
-	if (disorder < 0.2)
-		selection_sort(&stack_a, &stack_b, &history);
-	else if (disorder < 0.5)
-		redix_sort(&stack_a, &stack_b, &history);
-	else
-		redix_sort(&stack_a, &stack_b, &history);
-	print_moves(&history);
-	history_clear(&history);
-	node_clear(&stack_a);
-	node_clear(&stack_b);
-	return (0);
 }
