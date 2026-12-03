@@ -33,7 +33,6 @@ int	main(int ac, char **av)
 	t_stack	stack_a;
 	t_stack	stack_b;
 	t_hist	history;
-	double	disorder;
 
 	history_init(&history);
 	if (ac < 2)
@@ -51,4 +50,15 @@ int	main(int ac, char **av)
 		}
 		i++;
 	}
+	ft_printf("STACK a\n");
+	print_stack(stack_a);
+	ft_printf("sizeofa -> %d\n", stack_a.size);
+	ft_printf("sizeofb -> %d\n", stack_b.size);
+	chunk_sort(&stack_a, &stack_b, &history);
+	ft_printf("STACK a\n");
+	ft_printf("sizeofa -> %d\n", stack_a.size);
+	ft_printf("sizeofb -> %d\n", stack_b.size);
+	print_stack(stack_a);
+	node_clear(&stack_a);
+	node_clear(&stack_b);
 }

@@ -6,7 +6,11 @@
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:37:18 by raaribou          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2026/12/03 13:39:23 by raaribou         ###   ########.fr       */
+=======
+/*   Updated: 2026/12/03 13:37:33 by raaribou         ###   ########.fr       */
+>>>>>>> a553904 (Lazy to type a commit msg)
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,12 +42,12 @@ void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 	t_operation	move;
 	int			max_end;
 
+	set_rank(stack_a);
 	max_end = stack_a->size - 1;
 	chunks = sqroot(stack_a->size);
 	chunk_size = (stack_a->size + chunks - 1) / chunks;
 	end = chunk_size - 1;
 	start = 0;
-	found = false;
 	while (stack_a->size > 0 && start <= max_end)
 	{
 		found = false;
@@ -74,9 +78,7 @@ void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 	{
 		current = stack_b->head;
 		while (current && current->rank != end)
-		{
 			current = current->next;
-		}
 		if (!current)
 			break ;
 		index = get_index(stack_b, current);
@@ -91,8 +93,6 @@ void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 			else
 				reverse_rotate(stack_a, stack_b, RRB, history);
 		}
-		if (stack_b->size == 3)
-			sort_three(stack_b, NULL, history);
 		push(stack_a, stack_b, PA, history);
 		end--;
 	}
