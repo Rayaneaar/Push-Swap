@@ -106,6 +106,9 @@ void						init_stack(t_stack *stack);
 // utils functions
 int							handle_error(int *error);
 
+
+
+float	compute_disorder(t_stack *stack_a);
 // History functions
 void						print_moves(t_hist *history);
 void						history_clear(t_hist *history);

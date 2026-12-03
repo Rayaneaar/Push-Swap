@@ -6,7 +6,7 @@
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:37:18 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/01 16:37:28 by raaribou         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:24:11 by raaribou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,8 @@ void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 			else
 				reverse_rotate(stack_a, stack_b, RRB, history);
 		}
+		if (stack_b->size == 3)
+			sort_three(stack_b, NULL, history);
 		push(stack_a, stack_b, PA, history);
 		end--;
 	}

@@ -6,12 +6,12 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:02:47 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/30 16:08:02 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/12/02 17:33:20 by raaribou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
 #include "push_swap.h"
+#include <stdio.h>
 
 int	main(int ac, char **av)
 {
@@ -37,9 +37,7 @@ int	main(int ac, char **av)
 		i++;
 	}
 	// TODO: Run your tests here (PLEASE NO CONFLIT)
-	chunk_sort(&stack_a, &stack_b, &history);
-	print_moves(&history);
-	history_clear(&history);
+	printf("%f", disorder(&stack_a));
 	node_clear(&stack_a);
 	node_clear(&stack_b);
 	return (0);
