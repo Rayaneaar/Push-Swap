@@ -1,3 +1,4 @@
+
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
@@ -6,10 +7,11 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:02:47 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/12/02 20:28:33 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/12/03 14:00:00 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "ft_printf.h"
 #include "push_swap.h"
 #include <stdio.h>
 
@@ -39,6 +41,7 @@ double	ft_disorder(t_stack *stack_a)
 		return (0);
 	return ((double)mistakes / total_pairs);
 }
+
 int	main(int ac, char **av)
 {
 	int		i;
@@ -63,15 +66,26 @@ int	main(int ac, char **av)
 		}
 		i++;
 	}
-	// TODO : PUT IN A FILE MAKE IT PRETTY
-	set_rank(&stack_a);
 	disorder = ft_disorder(&stack_a);
+	printf("\n========= DISORDER -> %f ==========\n", disorder);
+	ft_printf("\n===== BEFORE SORTING =====\n");
+	ft_printf("STACK A:\n");
+	print_stack(stack_a);
+	ft_printf("\nSTACK B:\n");
+	print_stack(stack_b);
+	set_rank(&stack_a);
 	if (disorder <= 0.2)
 		selection_sort(&stack_a, &stack_b, &history);
 	else if (disorder <= 0.5)
 		chunk_sort(&stack_a, &stack_b, &history);
 	else
 		radix_sort(&stack_a, &stack_b, &history);
+	ft_printf("\n===== AFTER SORTING =====\n");
+	ft_printf("STACK A:\n");
+	print_stack(stack_a);
+	ft_printf("\nSTACK B:\n");
+	print_stack(stack_b);
+	ft_printf("\n===== MOVES =====\n");
 	print_moves(&history);
 	history_clear(&history);
 	node_clear(&stack_a);

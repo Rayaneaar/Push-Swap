@@ -38,7 +38,6 @@ void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 	t_operation	move;
 	int			max_end;
 
-	set_rank(stack_a);
 	max_end = stack_a->size - 1;
 	chunks = sqroot(stack_a->size);
 	chunk_size = (stack_a->size + chunks - 1) / chunks;
