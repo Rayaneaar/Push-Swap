@@ -26,6 +26,7 @@ static int	get_bin_len(int n)
 	}
 	return (length);
 }
+
 void	radix_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 {
 	int	bit;
