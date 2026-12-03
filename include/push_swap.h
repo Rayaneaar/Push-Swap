@@ -132,6 +132,11 @@ void						print_stack(t_stack stack);
 /*                              HISTORY FUNCTIONS                             */
 /* ************************************************************************** */
 
+
+
+
+float	compute_disorder(t_stack *stack_a);
+// History functions
 void						print_moves(t_hist *history);
 void						history_clear(t_hist *history);
 void						history_init(t_hist *history);
