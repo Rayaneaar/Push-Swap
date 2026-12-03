@@ -75,11 +75,20 @@ int	main(int ac, char **av)
 	print_stack(stack_b);
 	set_rank(&stack_a);
 	if (disorder <= 0.2)
+	{
+		ft_printf("\n[ALGORITHM CHOSEN] -> SELECTION SORT\n");
 		selection_sort(&stack_a, &stack_b, &history);
+	}
 	else if (disorder <= 0.5)
+	{
+		ft_printf("\n[ALGORITHM CHOSEN] -> CHUNK SORT\n");
 		chunk_sort(&stack_a, &stack_b, &history);
+	}
 	else
+	{
+		ft_printf("\n[ALGORITHM CHOSEN] -> RADIX SORT\n");
 		radix_sort(&stack_a, &stack_b, &history);
+	}
 	ft_printf("\n===== AFTER SORTING =====\n");
 	ft_printf("STACK A:\n");
 	print_stack(stack_a);
