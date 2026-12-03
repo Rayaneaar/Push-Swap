@@ -94,7 +94,7 @@ void						sort_three(t_stack *stack_a, t_stack *stack_b,
 								t_hist *history);
 void						chunk_sort(t_stack *stack_a, t_stack *stack_b,
 								t_hist *history);
-void						redix_sort(t_stack *stack_a, t_stack *stack_b,
+void						radix_sort(t_stack *stack_a, t_stack *stack_b,
 								t_hist *history);
 
 /* ************************************************************************** */
