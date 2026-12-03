@@ -71,6 +71,18 @@ typedef struct s_hist
 	size_t					per_op[11];
 }							t_hist;
 
+
+
+// TODO: To make functions take less args temp solution 
+typedef struct s_args
+{
+	t_stack			*stack_a;
+	t_stack			*stack_b;
+	t_hist					*history;
+}							t_args;
+
+
+
 /* ************************************************************************** */
 /*                               OPERATIONS                                   */
 /* ************************************************************************** */
