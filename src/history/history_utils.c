@@ -6,7 +6,7 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:06:50 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/11/30 16:54:25 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/12/05 10:38:18 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	history_init(t_hist *history)
 void	print_moves(t_hist *history)
 {
 	const char		*g_operations[11] = {"sa", "sb", "ss", "pa", "pb", "ra",
-		"rb", "rr", "rra", "rrb", "rrr"};
+				"rb", "rr", "rra", "rrb", "rrr"};
 	t_history_node	*curr;
 
 	curr = history->head;

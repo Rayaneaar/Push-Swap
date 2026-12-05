@@ -1,4 +1,3 @@
-
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
@@ -141,9 +140,19 @@ void						print_moves(t_hist *history);
 void						history_clear(t_hist *history);
 
 /* ************************************************************************** */
+/*                              BENCH UTILS                                   */
+/* ************************************************************************** */
+void						bench(double disorder, t_hist *history);
+void						print_strategy(void);
+void						print_total_op(t_hist *history);
+void						print_disorder(double disorder);
+void						print_moves_total(t_hist *history);
+
+/* ************************************************************************** */
 /*                              GENERAL UTILS                                 */
 /* ************************************************************************** */
 
 int							handle_error(int *error);
+double						ft_disorder(t_stack *stack_a);
 
 #endif
