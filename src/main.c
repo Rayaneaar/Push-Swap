@@ -20,7 +20,6 @@ int	main(int ac, char **av)
 	t_stack		stack_b;
 	t_hist		history;
 	t_strategy	s;
-	double		disorder;
 
 	history_init(&history);
 	if (ac < 2)
@@ -31,8 +30,10 @@ int	main(int ac, char **av)
 	i = 1;
 	while (i < ac)
 	{
-		while (flag_parser(av[i], &s) != -1)
+		while (i < ac && flag_parser(av[i], &s) != -1)
 			i++;
+		if (i >= ac)
+			break ;
 		if (parser(&stack_a, av[i]) == -1 || stack_a.size == 0)
 		{
 			ft_printf("Error\n");

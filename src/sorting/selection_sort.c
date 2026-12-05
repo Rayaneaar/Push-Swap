@@ -69,6 +69,8 @@ void	selection_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 
 	if (!stack_a || !stack_b || is_sorted(stack_a))
 		return ;
+	if (stack_a->size == 2 && stack_a->head->value > stack_a->head->next->value)
+		swap(stack_a, stack_b, SA, history);
 	while (stack_a->size > 3)
 	{
 		min_pos = find_min(stack_a, &min_value);

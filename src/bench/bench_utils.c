@@ -49,6 +49,7 @@ void	print_strategy(t_strategy s)
 		return ;
 	strategy_cap[0] = ft_toupper(strategy_cap[0]);
 	ft_putstr_fd(strategy_cap, fd);
+	free(strategy_cap);
 	ft_putstr_fd(" / ", fd);
 	if (ft_strncmp(s.complexity, "O(n²)", 6) == 0)
 		ft_putstr_fd("O(n²)\n", fd);
