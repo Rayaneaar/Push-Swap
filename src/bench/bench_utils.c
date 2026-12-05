@@ -10,7 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include "push_swap.h"
+#include <string.h>
 
 void	print_disorder(double disorder)
 {
@@ -37,13 +39,25 @@ void	print_disorder(double disorder)
 	ft_putstr_fd("%\n", fd);
 }
 
-// i need to check disorder to print complexity and the struct to see the algorithm
-void	print_strategy(void)
+void	print_strategy(t_strategy s)
 {
-	int	fd;
+	int		fd;
+	char	*strategy_cap;
 
 	fd = 2;
-	ft_putstr_fd("[bench] strategy: Adaptive / O(n√n)\n", fd);
+	ft_putstr_fd("[bench] strategy: ", fd);
+	strategy_cap = strdup((s.strategy));
+	if (!strategy_cap)
+		return ;
+	strategy_cap[0] = ft_toupper(strategy_cap[0]);
+	ft_putstr_fd(strategy_cap, fd);
+	ft_putstr_fd(" / ", fd);
+	if (ft_strncmp(s.complexity, "simple", 6))
+		ft_putstr_fd("O(n)\n", fd);
+	else if (ft_strncmp(s.complexity, "medium", 6))
+		ft_putstr_fd("O(n^2)\n", fd);
+	else
+		ft_putstr_fd("O(n log n)\n", fd);
 }
 
 void	print_total_op(t_hist *history)

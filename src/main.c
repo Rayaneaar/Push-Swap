@@ -20,6 +20,7 @@ int	main(int ac, char **av)
 	t_stack		stack_b;
 	t_hist		history;
 	t_strategy	s;
+	double		disorder;
 
 	history_init(&history);
 	if (ac < 2)
@@ -31,12 +32,7 @@ int	main(int ac, char **av)
 	while (i < ac)
 	{
 		while (flag_parser(av[i], &s) != -1)
-		{
 			i++;
-			ft_printf("strategy %s\n", s.strategy);
-			if (s.is_bench)
-				ft_printf("present \n");
-		}
 		if (parser(&stack_a, av[i]) == -1 || stack_a.size == 0)
 		{
 			ft_printf("Error\n");
@@ -46,7 +42,11 @@ int	main(int ac, char **av)
 		i++;
 	}
 	set_rank(&stack_a);
+	disorder = ft_disorder(&stack_a);
+	radix_sort(&stack_a, &stack_b, &history);
 	print_moves(&history);
+	if (s.is_bench)
+		bench(disorder, s.strategy, &history);
 	history_clear(&history);
 	node_clear(&stack_a);
 	node_clear(&stack_b);
