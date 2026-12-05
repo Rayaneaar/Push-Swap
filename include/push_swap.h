@@ -134,6 +134,10 @@ int							is_dup(t_stack *stack, int c);
 int							get_number(char *str, int *j, int *success);
 int							parser(t_stack *stack, char *argument);
 int							flag_parser(char *flag, t_strategy *s);
+<<<<<<< HEAD
+=======
+
+>>>>>>> e45973cabbdcae9c0d8b6dd16b8a503bf1a38499
 void						init_strategy(t_strategy *s);
 
 /* ************************************************************************** */
@@ -163,7 +167,12 @@ void						history_clear(t_hist *history);
 /* ************************************************************************** */
 /*                              BENCH UTILS                                   */
 /* ************************************************************************** */
+<<<<<<< HEAD
 void						bench(t_strategy s, t_hist *history);
+=======
+void						bench(double disorder, t_strategy s,
+								t_hist *history);
+>>>>>>> e45973cabbdcae9c0d8b6dd16b8a503bf1a38499
 void						print_strategy(t_strategy s);
 void						print_total_op(t_hist *history);
 void						print_disorder(double disorder);
