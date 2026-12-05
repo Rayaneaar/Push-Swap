@@ -17,6 +17,20 @@ void	history_init(t_hist *history)
 	*history = (t_hist){0};
 }
 
+void	print_moves(t_hist *history)
+{
+	const char		*g_operations[11] = {"sa", "sb", "ss", "pa", "pb", "ra",
+				"rb", "rr", "rra", "rrb", "rrr"};
+	t_history_node	*curr;
+
+	curr = history->head;
+	while (curr)
+	{
+		ft_printf("%s\n", g_operations[curr->op]);
+		curr = curr->next;
+	}
+}
+
 void	history_clear(t_hist *history)
 {
 	t_history_node	*curr;
