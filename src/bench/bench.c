@@ -12,9 +12,9 @@
 
 #include "push_swap.h"
 
-void	bench(double disorder, t_strategy s, t_hist *history)
+void	bench(t_strategy s, t_hist *history)
 {
-	print_disorder(disorder);
+	print_disorder(s.disorder);
 	print_strategy(s);
 	print_total_op(history);
 	print_moves_total(history);

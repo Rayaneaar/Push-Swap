@@ -10,9 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "push_swap.h"
-#include <string.h>
 
 void	print_disorder(double disorder)
 {
@@ -46,16 +44,16 @@ void	print_strategy(t_strategy s)
 
 	fd = 2;
 	ft_putstr_fd("[bench] strategy: ", fd);
-	strategy_cap = strdup((s.strategy));
+	strategy_cap = ft_strdup((s.strategy));
 	if (!strategy_cap)
 		return ;
 	strategy_cap[0] = ft_toupper(strategy_cap[0]);
 	ft_putstr_fd(strategy_cap, fd);
 	ft_putstr_fd(" / ", fd);
-	if (ft_strncmp(s.complexity, "simple", 6))
-		ft_putstr_fd("O(n)\n", fd);
-	else if (ft_strncmp(s.complexity, "medium", 6))
-		ft_putstr_fd("O(n^2)\n", fd);
+	if (ft_strncmp(s.complexity, "O(n²)", 6) == 0)
+		ft_putstr_fd("O(n²)\n", fd);
+	else if (ft_strncmp(s.complexity, "O(n√n)", 6) == 0)
+		ft_putstr_fd("O(n√n)\n", fd);
 	else
 		ft_putstr_fd("O(n log n)\n", fd);
 }
@@ -79,7 +77,7 @@ void	print_moves_total(t_hist *history)
 {
 	int			fd;
 	const char	*g_operations[11] = {"sa: ", " sb: ", " ss: ", " pa: ", " pb: ",
-			"ra: ", " rb: ", " rr: ", " rra: ", " rrb: ", " rrr: "};
+		"ra: ", " rb: ", " rr: ", " rra: ", " rrb: ", " rrr: "};
 	int			i;
 	char		*str;
 

@@ -10,22 +10,18 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "push_swap.h"
 
 static void	adaptive_selection(t_stack *stack_a, t_stack *stack_b,
 		t_hist *history, t_strategy *s)
 {
-	double	disorder;
-
-	disorder = ft_disorder(stack_a);
 	set_rank(stack_a);
-	if (disorder < 0.2)
+	if (s->disorder < 0.2)
 	{
 		selection_sort(stack_a, stack_b, history);
 		s->complexity = "O(n²)";
 	}
-	else if (disorder < 0.5)
+	else if (s->disorder < 0.5)
 	{
 		chunk_sort(stack_a, stack_b, history);
 		s->complexity = "O(n√n)";
@@ -36,20 +32,25 @@ static void	adaptive_selection(t_stack *stack_a, t_stack *stack_b,
 		s->complexity = "O(n log n)";
 	}
 }
+
 void	algorithm_selector(t_stack *stack_a, t_stack *stack_b, t_hist *history,
 		t_strategy *s)
 {
-	if (ft_strncmp(s->strategy, "simple", 5))
+	double	disorder;
+
+	disorder = ft_disorder(stack_a);
+	s->disorder = disorder;
+	if (ft_strncmp(s->strategy, "simple", 6) == 0)
 	{
 		selection_sort(stack_a, stack_b, history);
 		s->complexity = "O(n²)";
 	}
-	else if (ft_strncmp(s->strategy, "medium", 6))
+	else if (ft_strncmp(s->strategy, "medium", 6) == 0)
 	{
 		chunk_sort(stack_a, stack_b, history);
 		s->complexity = "O(n√n)";
 	}
-	else if (ft_strncmp(s->strategy, "complex", 7))
+	else if (ft_strncmp(s->strategy, "complex", 7) == 0)
 	{
 		radix_sort(stack_a, stack_b, history);
 		s->complexity = "O(n log n)";
