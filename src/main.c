@@ -11,7 +11,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
 #include "push_swap.h"
 #include <stdio.h>
 
@@ -67,9 +66,6 @@ int	main(int ac, char **av)
 		i++;
 	}
 	disorder = ft_disorder(&stack_a);
-
-
-
 	printf("\n========= DISORDER -> %f ==========\n", disorder);
 	ft_printf("\n===== BEFORE SORTING =====\n");
 	ft_printf("STACK A:\n");
@@ -98,14 +94,6 @@ int	main(int ac, char **av)
 	ft_printf("\nSTACK B:\n");
 	print_stack(stack_b);
 	ft_printf("\n===== MOVES =====\n");
-
-
-
-	printf("%f", disorder);
-	radix_sort(&stack_a, &stack_b, &history);
-
-
-
 	print_moves(&history);
 	history_clear(&history);
 	node_clear(&stack_a);
