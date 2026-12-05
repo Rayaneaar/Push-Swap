@@ -6,11 +6,10 @@
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:20:33 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/03 18:57:39 by raaribou         ###   ########.fr       */
+/*   Updated: 2026/12/05 13:34:51 by raaribou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "push_swap.h"
 
 void	init_strategy(t_strategy *s)
@@ -37,8 +36,8 @@ int	flag_parser(char *arg, t_strategy *s)
 		return (-1);
 	if (ft_strncmp(strategy, "simple", ft_strlen(strategy)) == 0)
 		s->strategy = "simple";
-	else if (ft_strncmp(strategy, "meduim", ft_strlen(strategy)) == 0)
-		s->strategy = "meduim";
+	else if (ft_strncmp(strategy, "medium", ft_strlen(strategy)) == 0)
+		s->strategy = "medium";
 	else if (ft_strncmp(strategy, "complex", ft_strlen(strategy)) == 0)
 		s->strategy = "complex";
 	else if (ft_strncmp(strategy, "adaptive", ft_strlen(strategy)) == 0)

@@ -83,6 +83,7 @@ typedef struct s_args
 typedef struct  s_strategy
 {
 	char			*strategy;
+	char			*complexity;
 	bool			is_bench;
 }							t_strategy;
 
@@ -113,6 +114,8 @@ void						chunk_sort(t_stack *stack_a, t_stack *stack_b,
 								t_hist *history);
 void						radix_sort(t_stack *stack_a, t_stack *stack_b,
 								t_hist *history);
+void	algorithm_selector(t_stack *stack_a, t_stack *stack_b, t_hist *history,
+		t_strategy *s);
 
 /* ************************************************************************** */
 /*                               SORTING UTILS                                */

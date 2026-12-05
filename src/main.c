@@ -12,6 +12,7 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdalign.h>
 
 int	main(int ac, char **av)
 {
@@ -45,7 +46,7 @@ int	main(int ac, char **av)
 		}
 		i++;
 	}
-	set_rank(&stack_a);
+	algorithm_selector(&stack_a, &stack_b, &history, &s);
 	print_moves(&history);
 	history_clear(&history);
 	node_clear(&stack_a);
