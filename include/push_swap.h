@@ -70,24 +70,19 @@ typedef struct s_hist
 	size_t					per_op[11];
 }							t_hist;
 
-
-
-// TODO: To make functions take less args temp solution 
 typedef struct s_args
 {
-	t_stack			*stack_a;
-	t_stack			*stack_b;
+	t_stack					*stack_a;
+	t_stack					*stack_b;
 	t_hist					*history;
 }							t_args;
 
-typedef struct  s_strategy
+typedef struct s_strategy
 {
-	char			*strategy;
-	char			*complexity;
-	bool			is_bench;
+	char					*strategy;
+	char					*complexity;
+	bool					is_bench;
 }							t_strategy;
-
-
 
 /* ************************************************************************** */
 /*                               OPERATIONS                                   */
@@ -114,8 +109,9 @@ void						chunk_sort(t_stack *stack_a, t_stack *stack_b,
 								t_hist *history);
 void						radix_sort(t_stack *stack_a, t_stack *stack_b,
 								t_hist *history);
-void	algorithm_selector(t_stack *stack_a, t_stack *stack_b, t_hist *history,
-		t_strategy *s);
+void						algorithm_selector(t_stack *stack_a,
+								t_stack *stack_b, t_hist *history,
+								t_strategy *s);
 
 /* ************************************************************************** */
 /*                               SORTING UTILS                                */
@@ -136,10 +132,9 @@ int							validate_number(long n);
 int							is_dup(t_stack *stack, int c);
 int							get_number(char *str, int *j, int *success);
 int							parser(t_stack *stack, char *argument);
-int							flag_parser(char *flag  , t_strategy *s);
+int							flag_parser(char *flag, t_strategy *s);
 
-void	init_strategy(t_strategy *s);
-
+void						init_strategy(t_strategy *s);
 
 /* ************************************************************************** */
 /*                              STACK / NODE UTILS                            */
@@ -168,8 +163,9 @@ void						history_clear(t_hist *history);
 /* ************************************************************************** */
 /*                              BENCH UTILS                                   */
 /* ************************************************************************** */
-void						bench(double disorder, t_hist *history);
-void						print_strategy(void);
+void						bench(double disorder, t_strategy s,
+								t_hist *history);
+void						print_strategy(t_strategy s);
 void						print_total_op(t_hist *history);
 void						print_disorder(double disorder);
 void						print_moves_total(t_hist *history);
