@@ -153,7 +153,6 @@ void						print_stack(t_stack stack);
 /*                              HISTORY FUNCTIONS                             */
 /* ************************************************************************** */
 // History functions
-void						print_moves(t_hist *history);
 void						history_clear(t_hist *history);
 void						history_init(t_hist *history);
 t_history_node				*create_history_node(t_operation op);

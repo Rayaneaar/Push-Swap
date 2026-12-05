@@ -19,7 +19,6 @@ int	main(int ac, char **av)
 	t_stack		stack_a;
 	t_stack		stack_b;
 	t_hist		history;
-	double		disorder;
 	t_strategy	s;
 
 	history_init(&history);
