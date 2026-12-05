@@ -80,6 +80,12 @@ typedef struct s_args
 	t_hist					*history;
 }							t_args;
 
+typedef struct  s_strategy
+{
+	char			*strategy;
+	bool			is_bench;
+}							t_strategy;
+
 
 
 /* ************************************************************************** */
@@ -127,6 +133,10 @@ int							validate_number(long n);
 int							is_dup(t_stack *stack, int c);
 int							get_number(char *str, int *j, int *success);
 int							parser(t_stack *stack, char *argument);
+int							flag_parser(char *flag  , t_strategy *s);
+
+void	init_strategy(t_strategy *s);
+
 
 /* ************************************************************************** */
 /*                              STACK / NODE UTILS                            */
