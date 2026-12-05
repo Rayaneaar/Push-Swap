@@ -3,36 +3,38 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 17:17:05 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/02 17:22:59 by raaribou         ###   ########.fr       */
+/*   Created: 2026/12/05 08:48:55 by nsadiki           #+#    #+#             */
+/*   Updated: 2026/12/05 12:31:50 by raaribou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	compute_disorder(t_stack *stack_a)
+double	ft_disorder(t_stack *stack_a)
 {
-	int		mistake;
+	int		mistakes;
 	int		total_pairs;
-	t_node	*curr;
-	t_node	*next;
+	t_node	*i;
+	t_node	*j;
 
-	mistake = 0;
+	mistakes = 0;
 	total_pairs = 0;
-	curr = stack_a->head;
-	while (curr)
+	i = stack_a->head;
+	while (i)
 	{
-		next = curr->next;
-		while (next)
+		j = i->next;
+		while (j)
 		{
 			total_pairs++;
-			if (curr->value > next->value)
-				mistake++;
-			next = next->next;
+			if (i->value > j->value)
+				mistakes++;
+			j = j->next;
 		}
-		curr = curr->next;
+		i = i->next;
 	}
-	return (mistake / total_pairs);
+	if (total_pairs == 0)
+		return (0);
+	return ((double)mistakes / total_pairs);
 }

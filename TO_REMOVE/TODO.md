@@ -21,20 +21,20 @@
 ## 4. Disorder & Adaptive Strategy
 - [x] Measure input disorder before sorting.
 - [ ] Implement Adaptive strategy.
-- [x] Select sorting methods based on input disorder.
-- [ ] Make Adaptive the default strategy.
+- [ ] Select sorting methods based on input disorder.
+- [x] Make Adaptive the default strategy.
 - [ ] Ensure all strategies work with valid input sizes and disorder levels.
 
 ## 5. Program Options & Output
-- [ ] Implement parsing flags
-- [ ] Implement --simple, --medium, and --complex.
+- [x] Implement parsing flags
+- [x] Implement --simple, --medium, and --complex.
 - [x] Separate operation logic from printing.
 - [x] Print operations that sort A in ascending order (smallest on top).
 - [x] Produce no output when there are no arguments.
 - [x] Produce no output when input is already sorted.
 
 ## 6. Benchmark Mode (--bench)
-- [ ] Implement the optional --bench flag.
+- [x] Implement the optional --bench flag.
 - [ ] Display computed disorder as a percentage with two decimal places.
 - [ ] Display the strategy name and its theoretical complexity.
 - [ ] Display the total number of operations.
