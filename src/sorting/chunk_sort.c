@@ -5,83 +5,122 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 16:37:18 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/02 18:56:26 by nsadiki          ###   ########.fr       */
+/*   Created: 2026/12/03 14:03:04 by raaribou          #+#    #+#             */
+/*   Updated: 2026/12/03 14:03:11 by raaribou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	exec_op(t_stack *stack_a, t_stack *stack_b, t_operation OP,
-		t_hist *history, t_node *target)
+static void	exec_op(t_args *args, t_node *target, t_operation op)
 {
-	if (!stack_a)
-		return ;
-	while (stack_a->head->rank != target->rank)
+	while (args->stack_a->head != target)
 	{
-		if (OP == RA)
-			rotate(stack_a, stack_b, OP, history);
+		if (op == RA)
+			rotate(args->stack_a, args->stack_b, RA, args->history);
 		else
-			reverse_rotate(stack_a, stack_b, OP, history);
+			reverse_rotate(args->stack_a, args->stack_b, RRA, args->history);
 	}
-	push(stack_a, stack_b, PB, history);
+	push(args->stack_a, args->stack_b, PB, args->history);
 }
-void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
-{
-	int			chunks;
-	int			chunk_size;
-	bool		found;
-	int			start;
-	int			end;
-	t_node		*current;
-	int			index;
-	t_operation	move;
 
-	chunks = sqroot(stack_a->size);
-	chunk_size = (stack_a->size + chunks - 1) / chunks;
-	end = chunk_size - 1;
-	start = 0;
-	found = false;
-	while (stack_a->size > 0)
+static bool	search_in_chunks(t_args *args, int end, int start)
+{
+	t_node	*current;
+	int		index;
+
+	current = args->stack_a->head;
+	while (current)
 	{
-		found = false;
-		current = stack_a->head;
-		while (current && !found)
+		if (current->rank >= start && current->rank <= end)
 		{
-			if (current->rank <= end && current->rank >= start)
-			{
-				index = get_index(stack_a, current);
-				if (index < stack_a->size / 2)
-					exec_op(stack_a, stack_b, RA, history, current);
-				else
-					exec_op(stack_a, stack_b, RRA, history, current);
-				found = true;
-			}
+			index = get_index(args->stack_a, current);
+			if (index <= args->stack_a->size / 2)
+				exec_op(args, current, RA);
 			else
-				current = current->next;
+				exec_op(args, current, RRA);
+			return (true);
 		}
+		current = current->next;
+	}
+	return (false);
+}
+
+static void	sort_chunks(t_args *args, int max_end)
+{
+	int		chunks;
+	int		chunk_size;
+	bool	found;
+	int		start;
+	int		end;
+
+	chunks = sqroot(args->stack_a->size);
+	if (chunks <= 0)
+		return ;
+	chunk_size = (args->stack_a->size + chunks - 1) / chunks;
+	start = 0;
+	end = chunk_size - 1;
+	while (args->stack_a->size > 0 && start <= max_end)
+	{
+		found = search_in_chunks(args, end, start);
 		if (!found)
 		{
 			start += chunk_size;
 			end += chunk_size;
+			if (end > max_end)
+				end = max_end;
 		}
 	}
-	current = stack_b->head;
+}
+
+static bool	push_back(t_args *args, int *max_end)
+{
+	t_node		*current;
+	int			index;
+	t_operation	move;
+
+	current = args->stack_b->head;
+	while (current && current->rank != *max_end)
+		current = current->next;
+	if (!current)
+		return (false);
+	index = get_index(args->stack_b, current);
+	if (index <= args->stack_b->size / 2)
+		move = RB;
+	else
+		move = RRB;
+	while (args->stack_b->head != current)
+	{
+		if (move == RB)
+			rotate(args->stack_a, args->stack_b, RB, args->history);
+		else
+			reverse_rotate(args->stack_a, args->stack_b, RRB, args->history);
+	}
+	push(args->stack_a, args->stack_b, PA, args->history);
+	(*max_end)--;
+	return (true);
+}
+
+void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
+{
+	int		max_end;
+	t_args	args;
+
+	if (!stack_a || !stack_b || stack_a->size == 0)
+		return ;
+	args.stack_a = stack_a;
+	args.stack_b = stack_b;
+	args.history = history;
+	if (stack_a->size == 3)
+	{
+		sort_three(stack_a, stack_b, history);
+		return ;
+	}
+	max_end = stack_a->size - 1;
+	sort_chunks(&args, max_end);
 	while (stack_b->size > 0)
 	{
-		if (!current)
-			current = stack_b->head;
-		if (current->rank == end)
-		{
-			index = get_index(stack_b, current);
-			if (index < stack_b->size / 2)
-				move = RB;
-			else
-				move = RRB;
-			while (stack_b->head->rank != current->rank)
-				rotate(stack_a, stack_b, move, history);
-		}
-		push(stack_a, stack_b, PA, history);
-		end--;
+		if (!push_back(&args, &max_end))
+			break ;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:06:50 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/12/05 10:38:18 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/12/03 12:42:26 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,22 +46,6 @@ void	history_clear(t_hist *history)
 		curr = next;
 	}
 	*history = (t_hist){0};
-}
-// 1- create node
-// 2- add back to history
-// 3- update history struct (count++,per_op[move]++)
-
-int	record_move(t_hist *history, t_operation move)
-{
-	t_history_node	*new_node;
-
-	new_node = create_history_node(move);
-	if (!new_node)
-		return (-1);
-	add_back_history(history, new_node);
-	history->count++;
-	history->per_op[move]++;
-	return (1);
 }
 
 t_history_node	*create_history_node(t_operation op)

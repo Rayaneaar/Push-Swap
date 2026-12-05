@@ -70,6 +70,18 @@ typedef struct s_hist
 	size_t					per_op[11];
 }							t_hist;
 
+
+
+// TODO: To make functions take less args temp solution 
+typedef struct s_args
+{
+	t_stack			*stack_a;
+	t_stack			*stack_b;
+	t_hist					*history;
+}							t_args;
+
+
+
 /* ************************************************************************** */
 /*                               OPERATIONS                                   */
 /* ************************************************************************** */
@@ -93,7 +105,7 @@ void						sort_three(t_stack *stack_a, t_stack *stack_b,
 								t_hist *history);
 void						chunk_sort(t_stack *stack_a, t_stack *stack_b,
 								t_hist *history);
-void						redix_sort(t_stack *stack_a, t_stack *stack_b,
+void						radix_sort(t_stack *stack_a, t_stack *stack_b,
 								t_hist *history);
 
 /* ************************************************************************** */
@@ -130,7 +142,9 @@ void						print_stack(t_stack stack);
 /* ************************************************************************** */
 /*                              HISTORY FUNCTIONS                             */
 /* ************************************************************************** */
-
+// History functions
+void						print_moves(t_hist *history);
+void						history_clear(t_hist *history);
 void						history_init(t_hist *history);
 t_history_node				*create_history_node(t_operation op);
 void						add_back_history(t_hist *history,

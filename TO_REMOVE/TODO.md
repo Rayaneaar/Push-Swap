@@ -14,18 +14,19 @@
 
 ## 3. Sorting Algorithms
 - [x] Implement Simple strategy — O(n²).
-- [ ] Implement Medium strategy — O(n√n).
-- [ ] Implement Complex strategy — O(n log n).
-- [ ] Test each strategy independently.
+- [x] Implement Medium strategy — O(n√n).
+- [x] Implement Complex strategy — O(n log n).
+- [x] Test each strategy independently.
 
 ## 4. Disorder & Adaptive Strategy
-- [ ] Measure input disorder before sorting.
+- [x] Measure input disorder before sorting.
 - [ ] Implement Adaptive strategy.
-- [ ] Select sorting methods based on input disorder.
+- [x] Select sorting methods based on input disorder.
 - [ ] Make Adaptive the default strategy.
 - [ ] Ensure all strategies work with valid input sizes and disorder levels.
 
 ## 5. Program Options & Output
+- [ ] Implement parsing flags
 - [ ] Implement --simple, --medium, and --complex.
 - [x] Separate operation logic from printing.
 - [x] Print operations that sort A in ascending order (smallest on top).
@@ -44,6 +45,7 @@
 
 ## 7. Verification
 - [ ] Test malformed input, duplicates, integer limits, overflow, and allocation failures.
+- [ ] Segfault and leaks check.
 - [ ] Test sorted and unsorted inputs, including 2, 3, and 5 values, with a checker.
 - [ ] Test all four strategies on identical inputs.
 - [ ] Test random inputs of 100 and 500 values against operation-count limits.
@@ -52,5 +54,18 @@
 - [ ] Implement and verify optional --bench output if time permits.
 - [ ] Review, check norm and remove deadcode and add README.md
 
-## 8. SALINA, Lhlwaaa, LGTM, lbradia na3s
+## 10. Final step 
+- [ ] Clean code: Remove unnecessary comments, unused code, and headers.
+- [ ] Add commits and push all changes to the 42 repository.
+- [ ] Be ready for correction and questions about:
+    - Code
+    - Algorithms
+    - Data structures used
+    - Operations
+    - Time and space complexity (how to calculate them)
+    - Code logic and execution flow
+    - Different test cases and edge cases
+    - Explain your code logic, algorithm, and flow in less than 45 seconds.
+
+## 9. SALINA, Lhlwaaa, LGTM, lbradia na3s
 - [ ] 3dbni wrk 3liya

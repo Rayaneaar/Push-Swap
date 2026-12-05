@@ -1,3 +1,4 @@
+
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
@@ -37,14 +38,5 @@ int	main(int ac, char **av)
 		}
 		i++;
 	}
-	// TODO : PUT IN A FILE MAKE IT PRETTY
-	set_rank(&stack_a);
-	disorder = ft_disorder(&stack_a);
-	selection_sort(&stack_a, &stack_b, &history);
-	print_moves(&history);
-	bench(disorder, &history);
-	history_clear(&history);
-	node_clear(&stack_a);
-	node_clear(&stack_b);
 	return (0);
 }

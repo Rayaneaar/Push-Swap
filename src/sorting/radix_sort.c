@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   redix_sort.c                                       :+:      :+:    :+:   */
+/*   radix_sort.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -26,7 +26,8 @@ static int	get_bin_len(int n)
 	}
 	return (length);
 }
-void	redix_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
+
+void	radix_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 {
 	int	bit;
 	int	max_bits;
