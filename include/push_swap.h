@@ -6,7 +6,7 @@
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 13:15:05 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/12/06 11:22:08 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/12/06 19:18:21 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,6 +131,8 @@ void						radix_sort(t_stack *stack_a, t_stack *stack_b,
 								t_hist *history);
 void						sort_selector(t_stack *stack_a, t_stack *stack_b,
 								t_hist *history, t_strategy *s);
+int							sorting_optimizer(t_stack *stack_a,
+								t_stack *stack_b, t_hist *history);
 
 /* ************************************************************************** */
 /*                               SORTING UTILS                                */

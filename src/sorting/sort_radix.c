@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   radix_sort.c                                       :+:      :+:    :+:   */
+/*   sort_radix.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:46:07 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/12/02 19:29:21 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/12/06 19:18:28 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,8 @@ void	radix_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 	int	size;
 	int	i;
 
-	if (!stack_a || !stack_b || is_sorted(stack_a))
+	if (!stack_a || !stack_b || is_sorted(stack_a) || sorting_optimizer(stack_a,
+			stack_b, history))
 		return ;
 	size = stack_a->size;
 	bit = 0;

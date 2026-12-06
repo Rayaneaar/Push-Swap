@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   chunk_sort.c                                       :+:      :+:    :+:   */
+/*   sort_chunks.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:03:04 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/03 14:03:11 by raaribou         ###   ########.fr       */
+/*   Updated: 2026/12/06 19:18:33 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,16 +106,12 @@ void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 	int		max_end;
 	t_args	args;
 
-	if (!stack_a || !stack_b || stack_a->size == 0 || is_sorted(stack_a))
+	if (!stack_a || !stack_b || stack_a->size == 0 || is_sorted(stack_a)
+		|| sorting_optimizer(stack_a, stack_b, history))
 		return ;
 	args.stack_a = stack_a;
 	args.stack_b = stack_b;
 	args.history = history;
-	if (stack_a->size == 3)
-	{
-		sort_three(stack_a, stack_b, history);
-		return ;
-	}
 	max_end = stack_a->size - 1;
 	sort_chunks(&args, max_end);
 	while (stack_b->size > 0)
