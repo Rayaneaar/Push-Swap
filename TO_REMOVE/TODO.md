@@ -23,7 +23,7 @@
 - [x] Implement Adaptive strategy.
 - [x] Select sorting methods based on input disorder.
 - [x] Make Adaptive the default strategy.
-- [ ] Ensure all strategies work with valid input sizes and disorder levels.
+- [x] Ensure all strategies work with valid input sizes and disorder levels.
 
 ## 5. Program Options & Output
 - [x] Implement parsing flags
@@ -55,7 +55,7 @@
 - [ ] Review, check norm and remove deadcode and add README.md
 
 ## 10. Final step 
-- [ ] Clean code: Remove unnecessary comments, unused code, and headers.
+- [x] Clean code: Remove unnecessary comments, unused code, and headers.
 - [ ] Add commits and push all changes to the 42 repository.
 - [ ] Be ready for correction and questions about:
     - Code
