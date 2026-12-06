@@ -6,3 +6,4 @@ compile_flags.txt
 *.out
 checker_linux
 TO_REMOVE/notes.txt
+*.txt

@@ -78,7 +78,7 @@ void	print_moves_total(t_hist *history)
 {
 	int			fd;
 	const char	*g_operations[11] = {"sa: ", " sb: ", " ss: ", " pa: ", " pb: ",
-		"ra: ", " rb: ", " rr: ", " rra: ", " rrb: ", " rrr: "};
+			"ra: ", " rb: ", " rr: ", " rra: ", " rrb: ", " rrr: "};
 	int			i;
 	char		*str;
 
@@ -95,5 +95,4 @@ void	print_moves_total(t_hist *history)
 		free(str);
 		i++;
 	}
-	ft_putchar('\n');
 }
