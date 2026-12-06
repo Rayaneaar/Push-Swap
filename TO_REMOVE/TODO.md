@@ -20,8 +20,8 @@
 
 ## 4. Disorder & Adaptive Strategy
 - [x] Measure input disorder before sorting.
-- [ ] Implement Adaptive strategy.
-- [ ] Select sorting methods based on input disorder.
+- [x] Implement Adaptive strategy.
+- [x] Select sorting methods based on input disorder.
 - [x] Make Adaptive the default strategy.
 - [ ] Ensure all strategies work with valid input sizes and disorder levels.
 
