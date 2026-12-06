@@ -106,7 +106,7 @@ void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 	int		max_end;
 	t_args	args;
 
-	if (!stack_a || !stack_b || stack_a->size == 0)
+	if (!stack_a || !stack_b || stack_a->size == 0 || is_sorted(stack_a))
 		return ;
 	args.stack_a = stack_a;
 	args.stack_b = stack_b;
