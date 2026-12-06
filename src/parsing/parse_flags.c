@@ -6,7 +6,7 @@
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:20:33 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/06 11:17:27 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/12/06 11:16:32 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ int	parse_flags(char *arg, t_strategy *s)
 	int		end;
 	char	*strategy;
 
-	start = 0;
 	if (arg[0] != '-' || arg[1] != '-')
 		return (-1);
 	start = 2;
@@ -51,8 +50,14 @@ int	parse_flags(char *arg, t_strategy *s)
 	}
 	if (!ft_strncmp(strategy, "bench", 6))
 		s->is_bench = true;
-	else
-		s->strategy = ft_strdup(strategy);
+	else if (!ft_strncmp(strategy, "simple", 7))
+		s->strategy = "simple";
+	else if (!ft_strncmp(strategy, "medium", 7))
+		s->strategy = "medium";
+	else if (!ft_strncmp(strategy, "complex", 8))
+		s->strategy = "complex";
+	else if (!ft_strncmp(strategy, "adaptive", 9))
+		s->strategy = "adaptive";
 	free(strategy);
 	return (1);
 }
