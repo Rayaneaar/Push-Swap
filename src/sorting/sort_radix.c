@@ -27,17 +27,16 @@ static int	get_bin_len(int n)
 	return (length);
 }
 
-void	radix_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
+void	radix_sort(t_stack *a, t_stack *b, t_hist *h)
 {
 	int	bit;
 	int	max_bits;
 	int	size;
 	int	i;
 
-	if (!stack_a || !stack_b || is_sorted(stack_a) || sorting_optimizer(stack_a,
-			stack_b, history))
+	if (!a || !b || is_sorted(a) || sorting_optimizer(a, b, h))
 		return ;
-	size = stack_a->size;
+	size = a->size;
 	bit = 0;
 	max_bits = get_bin_len(size - 1);
 	while (bit < max_bits)
@@ -45,14 +44,14 @@ void	radix_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 		i = 0;
 		while (i < size)
 		{
-			if ((stack_a->head->rank >> bit) & 1)
-				rotate(stack_a, stack_b, RA, history);
+			if ((a->head->rank >> bit) & 1)
+				rotate(a, b, RA, h);
 			else
-				push(stack_a, stack_b, PB, history);
+				push(a, b, PB, h);
 			i++;
 		}
-		while (!is_empty(stack_b))
-			push(stack_a, stack_b, PA, history);
+		while (!is_empty(b))
+			push(a, b, PA, h);
 		bit++;
 	}
 }
