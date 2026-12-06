@@ -12,14 +12,16 @@
 
 #include "push_swap.h"
 
-static void	check_sign(char c, int *pos, int *sign)
+static int	check_sign(char c, int *pos, int *sign)
 {
 	if (c == '-' || c == '+')
 	{
 		if (c == '-')
 			*sign *= -1;
 		(*pos)++;
+		return (2);
 	}
+	return (1);
 }
 
 int	validate_number(long n)
@@ -36,7 +38,11 @@ int	get_number(char *str, int *j, int *success)
 
 	result = 0;
 	sign = 1;
-	check_sign(str[*j], j, &sign);
+	if (check_sign(str[*j], j, &sign) == 2)
+	{
+		if (!ft_isdigit(str[*j]))
+			return (handle_error(success));
+	}
 	if (!str[*j])
 		return (handle_error(success));
 	while (str[*j] && ft_isdigit(str[*j]))
