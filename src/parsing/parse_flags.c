@@ -18,14 +18,21 @@ void	init_strategy(t_strategy *s)
 	s->is_bench = false;
 }
 
-static int	check_strategy(char *strategy)
+static int	check_strategy(char *strategy, t_strategy *s)
 {
-	if (ft_strncmp(strategy, "simple", 7) == 0 || ft_strncmp(strategy, "medium",
-			7) == 0 || ft_strncmp(strategy, "complex", 8) == 0
-		|| ft_strncmp(strategy, "adaptive", 9) == 0 || ft_strncmp(strategy,
-			"bench", 6) == 0)
-		return (1);
-	return (0);
+	if (!ft_strncmp(strategy, "bench", 6))
+		s->is_bench = true;
+	else if (!ft_strncmp(strategy, "simple", 7))
+		s->strategy = "simple";
+	else if (!ft_strncmp(strategy, "medium", 7))
+		s->strategy = "medium";
+	else if (!ft_strncmp(strategy, "complex", 8))
+		s->strategy = "complex";
+	else if (!ft_strncmp(strategy, "adaptive", 9))
+		s->strategy = "adaptive";
+	else
+		return (0);
+	return (1);
 }
 
 int	parse_flags(char *arg, t_strategy *s)
@@ -43,21 +50,11 @@ int	parse_flags(char *arg, t_strategy *s)
 	strategy = ft_substr(arg, start, end - start);
 	if (!strategy)
 		return (-1);
-	if (!check_strategy(strategy))
+	if (!check_strategy(strategy, s))
 	{
 		free(strategy);
 		return (-1);
 	}
-	if (!ft_strncmp(strategy, "bench", 6))
-		s->is_bench = true;
-	else if (!ft_strncmp(strategy, "simple", 7))
-		s->strategy = "simple";
-	else if (!ft_strncmp(strategy, "medium", 7))
-		s->strategy = "medium";
-	else if (!ft_strncmp(strategy, "complex", 8))
-		s->strategy = "complex";
-	else if (!ft_strncmp(strategy, "adaptive", 9))
-		s->strategy = "adaptive";
 	free(strategy);
 	return (1);
 }
