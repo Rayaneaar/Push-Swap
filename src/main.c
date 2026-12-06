@@ -10,6 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include "push_swap.h"
 
 static void	init_all(t_stack *a, t_stack *b, t_hist *h, t_strategy *s)
@@ -56,7 +57,7 @@ int	main(int ac, char **av)
 	if (parse_args(ac, av, &a, &s) == -1)
 	{
 		free_all(&a, &b, &h);
-		ft_printf("Error\n");
+		ft_putstr_fd("Error\n", 2);
 		return (1);
 	}
 	sort_selector(&a, &b, &h, &s);

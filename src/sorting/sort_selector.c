@@ -15,7 +15,6 @@
 static void	adaptive_selection(t_stack *stack_a, t_stack *stack_b,
 		t_hist *history, t_strategy *s)
 {
-	set_rank(stack_a);
 	if (s->disorder < 0.2)
 	{
 		selection_sort(stack_a, stack_b, history);
@@ -40,6 +39,7 @@ void	sort_selector(t_stack *stack_a, t_stack *stack_b, t_hist *history,
 
 	disorder = ft_disorder(stack_a);
 	s->disorder = disorder;
+	set_rank(stack_a);
 	if (ft_strncmp(s->strategy, "simple", 6) == 0)
 	{
 		selection_sort(stack_a, stack_b, history);
