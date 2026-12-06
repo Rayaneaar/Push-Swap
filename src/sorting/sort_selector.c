@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   algorithm_selector.c                               :+:      :+:    :+:   */
+/*   sort_selector.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 13:11:41 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/05 13:58:54 by raaribou         ###   ########.fr       */
+/*   Created: 2026/12/06 11:20:52 by raaribou           #+#    #+#            */
+/*   Updated: 2026/12/06 11:21:53 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static void	adaptive_selection(t_stack *stack_a, t_stack *stack_b,
 	}
 }
 
-void	algorithm_selector(t_stack *stack_a, t_stack *stack_b, t_hist *history,
+void	sort_selector(t_stack *stack_a, t_stack *stack_b, t_hist *history,
 		t_strategy *s)
 {
 	double	disorder;

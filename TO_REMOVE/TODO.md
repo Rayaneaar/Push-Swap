@@ -35,13 +35,13 @@
 
 ## 6. Benchmark Mode (--bench)
 - [x] Implement the optional --bench flag.
-- [ ] Display computed disorder as a percentage with two decimal places.
-- [ ] Display the strategy name and its theoretical complexity.
-- [ ] Display the total number of operations.
-- [ ] Display the count of each operation type (sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb, rrr).
-- [ ] Send all benchmark information to stderr.
-- [ ] Display benchmark information only when --bench is present.
-- [ ] Verify benchmark counts match the actual operations performed.
+- [x] Display computed disorder as a percentage with two decimal places.
+- [x] Display the strategy name and its theoretical complexity.
+- [x] Display the total number of operations.
+- [x] Display the count of each operation type (sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb, rrr).
+- [x] Send all benchmark information to stderr.
+- [x] Display benchmark information only when --bench is present.
+- [x] Verify benchmark counts match the actual operations performed.
 
 ## 7. Verification
 - [ ] Test malformed input, duplicates, integer limits, overflow, and allocation failures.
@@ -67,5 +67,5 @@
     - Different test cases and edge cases
     - Explain your code logic, algorithm, and flow in less than 45 seconds.
 
-## 9. SALINA, Lhlwaaa, LGTM, lbradia na3s
-- [ ] 3dbni wrk 3liya
+## 9. lbradia na3s
+- [ ] wrk 3liya

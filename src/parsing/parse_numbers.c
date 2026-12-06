@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_number.c                                       :+:      :+:    :+:   */
+/*   parse_numbers.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 15:37:46 by raaribou          #+#    #+#             */
-/*   Updated: 2026/11/26 22:05:06 by raaribou         ###   ########.fr       */
+/*   Created: 2026/12/06 11:14:35 by nsadiki           #+#    #+#             */
+/*   Updated: 2026/12/06 11:18:11 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	check_sign(char c, int *pos, int *sign)
+static void	check_sign(char c, int *pos, int *sign)
 {
 	if (c == '-' || c == '+')
 	{
@@ -20,6 +20,13 @@ void	check_sign(char c, int *pos, int *sign)
 			*sign *= -1;
 		(*pos)++;
 	}
+}
+
+int	validate_number(long n)
+{
+	if (n < INT_MIN || n > INT_MAX)
+		return (-1);
+	return (0);
 }
 
 int	get_number(char *str, int *j, int *success)
@@ -45,4 +52,31 @@ int	get_number(char *str, int *j, int *success)
 	if (validate_number(result) == -1)
 		return (handle_error(success));
 	return (result);
+}
+
+int	parse_numbers(t_stack *stack, char *argument)
+{
+	int		j;
+	int		success;
+	int		number;
+	t_node	*new_node;
+
+	j = 0;
+	success = 1;
+	number = 0;
+	if (!argument[j])
+		return (-1);
+	while (argument[j])
+	{
+		while (ft_isspace(argument[j]))
+			j++;
+		if (!argument[j])
+			break ;
+		number = get_number(argument, &j, &success);
+		if (success == -1 || is_dup(stack, number) == -1)
+			return (-1);
+		new_node = create_new_node(number);
+		add_back(stack, new_node);
+	}
+	return (1);
 }

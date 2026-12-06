@@ -1,19 +1,33 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   handle_error.c                                     :+:      :+:    :+:   */
+/*   parse_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 21:59:51 by raaribou          #+#    #+#             */
-/*   Updated: 2026/11/26 22:00:33 by raaribou         ###   ########.fr       */
+/*   Created: 2026/12/06 11:14:46 by nsadiki           #+#    #+#             */
+/*   Updated: 2026/12/06 11:15:09 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "push_swap.h"
 
-int	handle_error(int *error)
+int	ft_isspace(int c)
 {
-	*error = -1;
-	return (-1);
+	if (((c >= 9 && c <= 13) || c == 32))
+		return (1);
+	return (0);
+}
+
+int	is_dup(t_stack *stack, int c)
+{
+	t_node	*curr;
+
+	curr = stack->head;
+	while (curr)
+	{
+		if (curr->value == c)
+			return (-1);
+		curr = curr->next;
+	}
+	return (1);
 }
