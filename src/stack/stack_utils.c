@@ -16,15 +16,3 @@ void	init_stack(t_stack *stack)
 {
 	*stack = (t_stack){0};
 }
-
-void	print_stack(t_stack stack)
-{
-	t_node	*cur;
-
-	cur = stack.head;
-	while (cur)
-	{
-		ft_printf("%d\n", cur->value);
-		cur = cur->next;
-	}
-}

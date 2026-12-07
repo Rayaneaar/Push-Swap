@@ -165,7 +165,6 @@ void						add_back(t_stack *stack, t_node *new_node);
 void						add_front(t_stack *stack, t_node *new_node);
 t_node						*create_new_node(int value);
 void						init_stack(t_stack *stack);
-void						print_stack(t_stack stack);
 
 /* ************************************************************************** */
 /*                              GENERAL UTILS                                 */
