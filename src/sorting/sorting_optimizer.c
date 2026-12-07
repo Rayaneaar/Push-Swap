@@ -14,7 +14,13 @@
 
 int	sorting_optimizer(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 {
-	if (stack_a->size == 3)
+	if (stack_a->size == 2)
+	{
+		if (stack_a->head->value > stack_a->head->next->value)
+			swap(stack_a, stack_b, SA, history);
+		return (1);
+	}
+	else if (stack_a->size == 3)
 	{
 		sort_three(stack_a, stack_b, history);
 		return (1);

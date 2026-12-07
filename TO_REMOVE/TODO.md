@@ -44,18 +44,18 @@
 - [x] Verify benchmark counts match the actual operations performed.
 
 ## 7. Verification
-- [ ] Test malformed input, duplicates, integer limits, overflow, and allocation failures.
-- [ ] Segfault and leaks check.
-- [ ] Test sorted and unsorted inputs, including 2, 3, and 5 values, with a checker.
-- [ ] Test all four strategies on identical inputs.
-- [ ] Test random inputs of 100 and 500 values against operation-count limits.
-- [ ] Run memory checks and verify there are no leaks or invalid accesses.
-- [ ] Verify Makefile all, clean, fclean, and re rules.
-- [ ] Implement and verify optional --bench output if time permits.
-- [ ] Review, check norm and remove deadcode and add README.md
+- [x] Test malformed input, duplicates, integer limits, overflow, and allocation failures.
+- [x] Segfault and leaks check.
+- [x] Test sorted and unsorted inputs, including 2, 3, and 5 values, with a checker.
+- [x] Test all four strategies on identical inputs.
+- [x] Test random inputs of 100 and 500 values against operation-count limits.
+- [x] Run memory checks and verify there are no leaks or invalid accesses.
+- [x] Verify Makefile all, clean, fclean, and re rules.
+- [x] Implement and verify optional --bench output if time permits.
+- [x] Review, check norm and remove deadcode
 
 ## 10. Final step 
-- [x] Clean code: Remove unnecessary comments, unused code, and headers.
+- [ ] Create Readme.md
 - [ ] Add commits and push all changes to the 42 repository.
 - [ ] Be ready for correction and questions about:
     - Code

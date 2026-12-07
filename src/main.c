@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "push_swap.h"
 
 static void	init_all(t_stack *a, t_stack *b, t_hist *h, t_strategy *s)
