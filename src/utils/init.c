@@ -1,16 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_utils.c                                      :+:      :+:    :+:   */
+/*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 20:54:19 by raaribou          #+#    #+#             */
-/*   Updated: 2026/11/30 16:05:01 by nsadiki          ###   ########.fr       */
+/*   Created: 2026/12/08 11:39:18 by nsadiki           #+#    #+#             */
+/*   Updated: 2026/12/08 11:42:13 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	history_init(t_hist *history)
+{
+	int	i;
+
+	i = 0;
+	history->head = NULL;
+	history->tail = NULL;
+	history->count = 0;
+	while (i < 11)
+	{
+		history->per_op[i] = 0;
+		i++;
+	}
+}
+
+void	init_strategy(t_strategy *s)
+{
+	s->strategy = "adaptive";
+	s->is_bench = false;
+}
 
 void	init_stack(t_stack *stack)
 {

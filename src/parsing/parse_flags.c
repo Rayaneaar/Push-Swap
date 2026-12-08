@@ -6,17 +6,11 @@
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:20:33 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/06 11:16:32 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/12/08 11:40:50 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	init_strategy(t_strategy *s)
-{
-	s->strategy = "adaptive";
-	s->is_bench = false;
-}
 
 int	parse_flags(char *arg, t_strategy *s)
 {

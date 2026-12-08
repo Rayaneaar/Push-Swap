@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bench_utils.c                                      :+:      :+:    :+:   */
+/*   benchmark_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 10:29:03 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/12/05 11:17:13 by nsadiki          ###   ########.fr       */
+/*   Created: 2026/12/08 11:56:10 by nsadiki           #+#    #+#             */
+/*   Updated: 2026/12/08 11:56:11 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ void	print_moves_total(t_hist *history)
 {
 	int			fd;
 	const char	*g_operations[11] = {"sa: ", " sb: ", " ss: ", " pa: ", " pb: ",
-		"ra: ", " rb: ", " rr: ", " rra: ", " rrb: ", " rrr: "};
+			"ra: ", " rb: ", " rr: ", " rra: ", " rrb: ", " rrr: "};
 	int			i;
 	char		*str;
 

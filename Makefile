@@ -7,7 +7,7 @@ SRCS = src/benchmark/benchmark.c src/benchmark/benchmark_utils.c src/main.c src/
        src/operations/reverse_rotate.c src/operations/rotate.c src/operations/swap.c src/parsing/parse_flags.c \
        src/parsing/parse_numbers.c src/parsing/parse_utils.c src/sorting/sort_chunks.c src/sorting/sort_radix.c \
        src/sorting/sort_selection.c src/sorting/sort_selector.c src/sorting/sort_three.c src/sorting/sort_utils.c \
-       src/stack/node_utils.c src/stack/stack_utils.c src/utils/general_utils.c src/utils/history.c \
+       src/stack/node_utils.c src/utils/init.c src/utils/general_utils.c src/utils/history.c \
        src/sorting/sorting_optimizer.c
 
 OBJS = $(SRCS:.c=.o)

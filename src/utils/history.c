@@ -1,31 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   history_utils.c                                    :+:      :+:    :+:   */
+/*   history.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:06:50 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/12/03 12:42:26 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/12/08 11:40:04 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	history_init(t_hist *history)
-{
-	int	i;
-
-	i = 0;
-	history->head = NULL;
-	history->tail = NULL;
-	history->count = 0;
-	while (i < 11)
-	{
-		history->per_op[i] = 0;
-		i++;
-	}
-}
 
 void	history_clear(t_hist *history)
 {
