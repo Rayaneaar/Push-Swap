@@ -13,18 +13,10 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-/* ************************************************************************** */
-/*                                  INCLUDES                                  */
-/* ************************************************************************** */
-
 # include "libft.h"
 # include <limits.h>
 # include <stdbool.h>
 # include <stdlib.h>
-
-/* ************************************************************************** */
-/*                                 STRUCTURES                                 */
-/* ************************************************************************** */
 
 typedef struct s_node
 {
@@ -85,28 +77,18 @@ typedef struct s_strategy
 	double					disorder;
 }							t_strategy;
 
-/* ************************************************************************** */
-/*                                  BENCH                                     */
-/* ************************************************************************** */
 void						bench(t_strategy s, t_hist *history);
 void						print_disorder(double disorder);
 void						print_strategy(t_strategy s);
 void						print_total_op(t_hist *history);
 void						print_moves_total(t_hist *history);
 
-/* ************************************************************************** */
-/*                                  HISTORY                                   */
-/* ************************************************************************** */
 void						history_init(t_hist *history);
 void						history_clear(t_hist *history);
 t_history_node				*create_history_node(t_operation op);
 void						add_back_history(t_hist *history,
 								t_history_node *new_node);
 void						history_clear(t_hist *history);
-
-/* ************************************************************************** */
-/*                               OPERATIONS                                   */
-/* ************************************************************************** */
 
 int							push(t_stack *stack_a, t_stack *stack_b,
 								t_operation op, t_hist *history);
@@ -116,10 +98,6 @@ int							rotate(t_stack *stack_a, t_stack *stack_b,
 								t_operation op, t_hist *history);
 int							swap(t_stack *stack_a, t_stack *stack_b,
 								t_operation op, t_hist *history);
-
-/* ************************************************************************** */
-/*                             SORTING ALGORITHMS                             */
-/* ************************************************************************** */
 
 void						selection_sort(t_stack *stack_a, t_stack *stack_b,
 								t_hist *history);
@@ -134,19 +112,11 @@ void						sort_selector(t_stack *stack_a, t_stack *stack_b,
 int							sorting_optimizer(t_stack *stack_a,
 								t_stack *stack_b, t_hist *history);
 
-/* ************************************************************************** */
-/*                               SORTING UTILS                                */
-/* ************************************************************************** */
-
 int							is_sorted(t_stack *stack);
 int							is_empty(t_stack *stack);
 void						set_rank(t_stack *stack);
 int							sqroot(int n);
 int							get_index(t_stack *stack, t_node *node);
-
-/* ************************************************************************** */
-/*									PARSER                                    */
-/* ************************************************************************** */
 
 void						init_strategy(t_strategy *s);
 int							parse_flags(char *arg, t_strategy *s);
@@ -156,19 +126,11 @@ int							parse_numbers(t_stack *stack, char *argument);
 int							ft_isspace(int c);
 int							is_dup(t_stack *stack, int c);
 
-/* ************************************************************************** */
-/*                              STACK / NODE UTILS                            */
-/* ************************************************************************** */
-
 void						node_clear(t_stack *stack);
 void						add_back(t_stack *stack, t_node *new_node);
 void						add_front(t_stack *stack, t_node *new_node);
 t_node						*create_new_node(int value);
 void						init_stack(t_stack *stack);
-
-/* ************************************************************************** */
-/*                              GENERAL UTILS                                 */
-/* ************************************************************************** */
 
 double						ft_disorder(t_stack *stack_a);
 int							handle_error(int *error);

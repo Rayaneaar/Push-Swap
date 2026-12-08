@@ -14,7 +14,17 @@
 
 void	history_init(t_hist *history)
 {
-	*history = (t_hist){0};
+	int	i;
+
+	i = 0;
+	history->head = NULL;
+	history->tail = NULL;
+	history->count = 0;
+	while (i < 11)
+	{
+		history->per_op[i] = 0;
+		i++;
+	}
 }
 
 void	history_clear(t_hist *history)
@@ -31,7 +41,7 @@ void	history_clear(t_hist *history)
 		free(curr);
 		curr = next;
 	}
-	*history = (t_hist){0};
+	history_init(history);
 }
 
 t_history_node	*create_history_node(t_operation op)

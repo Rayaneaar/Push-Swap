@@ -14,13 +14,26 @@
 
 static int	swap_handler(t_stack *stack)
 {
-	int	node_holder;
+	t_node	*first_node;
+	t_node	*second_node;
+	t_node	*node_after_second;
 
-	if (stack->size <= 1)
-		return (0);
-	node_holder = stack->head->next->value;
-	stack->head->next->value = stack->head->value;
-	stack->head->value = node_holder;
+	if (stack->size < 2)
+		return (1);
+	first_node = stack->head;
+	second_node = stack->head->next;
+	first_node->next = second_node->next;
+	first_node->prev = second_node;
+	if (stack->size > 2)
+	{
+		node_after_second = second_node->next;
+		node_after_second->prev = first_node;
+	}
+	second_node->prev = NULL;
+	second_node->next = first_node;
+	stack->head = second_node;
+	if (stack->size == 2)
+		stack->tail = first_node;
 	return (1);
 }
 

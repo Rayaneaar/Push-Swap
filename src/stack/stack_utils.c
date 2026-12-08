@@ -14,5 +14,7 @@
 
 void	init_stack(t_stack *stack)
 {
-	*stack = (t_stack){0};
+	stack->head = NULL;
+	stack->tail = NULL;
+	stack->size = 0;
 }

@@ -26,7 +26,7 @@ void	node_clear(t_stack *stack)
 		free(current);
 		current = next_node;
 	}
-	*stack = (t_stack){0};
+	init_stack(stack);
 }
 
 void	add_back(t_stack *stack, t_node *new_node)
