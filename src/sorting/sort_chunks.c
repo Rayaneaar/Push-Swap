@@ -24,7 +24,7 @@ static void	exec_op(t_args *args, t_node *target, t_operation op)
 	push(args->stack_a, args->stack_b, PB, args->history);
 }
 
-static bool	search_in_chunks(t_args *args, int end, int start)
+static void	search_in_chunks(t_args *args, int end, int start)
 {
 	t_node	*current;
 	int		index;
@@ -39,20 +39,19 @@ static bool	search_in_chunks(t_args *args, int end, int start)
 				exec_op(args, current, RA);
 			else
 				exec_op(args, current, RRA);
-			return (true);
+			current = args->stack_a->head;
+			continue ;
 		}
 		current = current->next;
 	}
-	return (false);
 }
 
 static void	sort_chunks(t_args *args, int max_end)
 {
-	int		chunks;
-	int		chunk_size;
-	bool	found;
-	int		start;
-	int		end;
+	int	chunks;
+	int	chunk_size;
+	int	start;
+	int	end;
 
 	chunks = sqroot(args->stack_a->size);
 	if (chunks <= 0)
@@ -60,27 +59,24 @@ static void	sort_chunks(t_args *args, int max_end)
 	chunk_size = (args->stack_a->size + chunks - 1) / chunks;
 	start = 0;
 	end = chunk_size - 1;
-	while (args->stack_a->size > 0 && start <= max_end)
+	while (args->stack_a->size > 0 && start <= end)
 	{
-		found = search_in_chunks(args, end, start);
-		if (!found)
-		{
-			start += chunk_size;
-			end += chunk_size;
-			if (end > max_end)
-				end = max_end;
-		}
+		search_in_chunks(args, end, start);
+		start += chunk_size;
+		end += chunk_size;
+		if (end > max_end)
+			end = max_end;
 	}
 }
 
-static bool	push_back(t_args *args, int *max_end)
+static bool	push_back(t_args *args, int *max_rank)
 {
 	t_node		*current;
 	int			index;
 	t_operation	move;
 
 	current = args->stack_b->head;
-	while (current && current->rank != *max_end)
+	while (current && current->rank != *max_rank)
 		current = current->next;
 	if (!current)
 		return (false);
@@ -97,7 +93,7 @@ static bool	push_back(t_args *args, int *max_end)
 			reverse_rotate(args->stack_a, args->stack_b, RRB, args->history);
 	}
 	push(args->stack_a, args->stack_b, PA, args->history);
-	(*max_end)--;
+	(*max_rank)--;
 	return (true);
 }
 
@@ -117,6 +113,6 @@ void	chunk_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 	while (stack_b->size > 0)
 	{
 		if (!push_back(&args, &max_end))
-			break ;
+			return ;
 	}
 }
