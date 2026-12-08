@@ -1,4 +1,5 @@
 NAME = push_swap
+BONUS_NAME = checker
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
@@ -10,7 +11,12 @@ SRCS = src/benchmark/benchmark.c src/benchmark/benchmark_utils.c src/main.c src/
        src/stack/node_utils.c src/utils/init.c src/utils/general_utils.c src/utils/history.c \
        src/sorting/sorting_optimizer.c
 
+BONUS = checker_bonus/checker_bonus.c checker_bonus/checker_utils_bonus.c \
+        checker_bonus/init_bonus.c checker_bonus/input_parser_bonus.c \
+        checker_bonus/node_utils_bonus.c checker_bonus/parse_number_bonus.c
+
 OBJS = $(SRCS:.c=.o)
+BONUS_OBJS = $(BONUS:.c=.o)
 
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
@@ -25,21 +31,35 @@ all: $(NAME)
 $(LIBFT): $(LIBFT_HEADERS)
 	$(MAKE) -C $(LIBFT_DIR)
 
-$(NAME) : $(LIBFT) $(OBJS)
+$(NAME): $(OBJS) $(LIBFT)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $@
 
-%.o : %.c $(HEADERS)
+bonus: $(BONUS_NAME)
+
+$(BONUS_NAME): $(BONUS_OBJS) $(LIBFT)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) $(LIBFT) -o $@
+
+%.o: %.c $(HEADERS)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
-clean : 
-	rm -f $(OBJS)
-	$(MAKE) -C $(LIBFT_DIR) clean 
+$(BONUS_OBJS): checker_bonus/checker_bonus.h
 
-fclean : clean 
-	rm -f $(NAME)
-	$(MAKE) -C $(LIBFT_DIR) fclean 
+debug: fclean
+	$(MAKE) all bonus CFLAGS="$(CFLAGS) -g3"
 
+sanitize: fclean
+	$(MAKE) all bonus CFLAGS="$(CFLAGS) -g3 -fsanitize=address,undefined"
 
-re : fclean all
+.PHONY: all bonus clean fclean re debug sanitize
 
-.PHONY: all clean fclean re
+clean:
+	rm -f $(OBJS) $(BONUS_OBJS)
+	$(MAKE) -C $(LIBFT_DIR) clean
+
+fclean: clean
+	rm -f $(NAME) $(BONUS_NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
+
+re: fclean all
+
+.PHONY: all bonus clean fclean re

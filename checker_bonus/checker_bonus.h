@@ -6,7 +6,7 @@
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:25:13 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/08 12:40:04 by raaribou         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:47:24 by raaribou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,8 @@ typedef enum e_operation {
   RR,
   RRA,
   RRB,
-  RRR
+  RRR,
+  ERROR
 } t_operation;
 
 typedef struct s_storage {
@@ -65,4 +66,13 @@ void add_front(t_stack *stack, t_node *new_node);
 t_node *create_new_node(int value);
 void init_stack(t_stack *stack);
 
+void add_data(t_storage **storage, t_storage *new_data);
+
+int is_sorted(t_stack *stack);
+
+int parse_numbers(t_stack *stack, char *argument);
+
+void storage_clear(t_storage *storage);
+
+int parser_input(t_storage **s);
 #endif

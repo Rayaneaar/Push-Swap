@@ -38,3 +38,36 @@ int	is_dup(t_stack *stack, int c)
 	}
 	return (1);
 }
+void	add_data(t_storage **storage, t_storage *new_data)
+{
+	t_storage	*current;
+
+	if (!storage || !new_data)
+		return ;
+	current = *storage;
+	if (!*storage)
+		*storage = new_data;
+	else
+	{
+		while (current->next)
+			current = current->next;
+		current->next = new_data;
+	}
+}
+
+void	storage_clear(t_storage *storage)
+{
+	t_storage	*next_node;
+	t_storage	*current;
+
+	if (!storage)
+		return ;
+	current = storage;
+	while (current)
+	{
+		next_node = current->next;
+		free(current);
+		current = next_node;
+	}
+	storage = NULL;
+}

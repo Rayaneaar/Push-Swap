@@ -18,3 +18,18 @@ void	init_stack(t_stack *stack)
 	stack->tail = NULL;
 	stack->size = 0;
 }
+int	is_sorted(t_stack *stack)
+{
+	t_node	*curr;
+
+	if (!stack || !stack->head)
+		return (1);
+	curr = stack->head;
+	while (curr->next)
+	{
+		if (curr->value > curr->next->value)
+			return (0);
+		curr = curr->next;
+	}
+	return (1);
+}
