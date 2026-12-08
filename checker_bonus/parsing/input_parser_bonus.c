@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
-#include "libft.h"
 
 t_storage	*create_data(t_operation op)
 {
@@ -58,34 +57,22 @@ t_operation	get_operation(char *buff)
 
 int	parser_input(t_storage **s)
 {
-	char		*buff;
-	ssize_t		b_read;
-	t_storage	*data;
+	char		*line;
 	t_operation	operation;
+	t_storage	*data;
 
-	buff = ft_calloc(6, sizeof(char));
-	if (!buff)
-		return (0);
-	b_read = read(0, buff, 6);
-	if (b_read == -1)
+	while (1)
 	{
-		free(buff);
-		ft_putstr_fd("Error\n", 2);
-		return (0);
+		line = get_next_line(0);
+		if (!line)
+			return (1);
+		operation = get_operation(line);
+		free(line);
+		if (operation == ERROR)
+			return (0);
+		data = create_data(operation);
+		if (!data)
+			return (0);
+		add_data(s, data);
 	}
-	if (b_read == 0)
-	{
-		free(buff);
-		return (2);
-	}
-	operation = get_operation(buff);
-	if (operation == ERROR)
-	{
-		free(buff);
-		return (0);
-	}
-	data = create_data(operation);
-	add_data(s, data);
-	free(buff);
-	return (1);
 }

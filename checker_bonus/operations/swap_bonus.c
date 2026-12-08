@@ -13,11 +13,10 @@
 #include "checker_bonus.h"
 
 static int	swap_handler(t_stack *stack)
-
 {
-	t_node *first_node;
-	t_node *second_node;
-	t_node *node_after_second;
+	t_node	*first_node;
+	t_node	*second_node;
+	t_node	*node_after_second;
 
 	if (stack->size < 2)
 		return (1);

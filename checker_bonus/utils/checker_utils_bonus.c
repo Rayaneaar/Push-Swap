@@ -38,6 +38,7 @@ int	is_dup(t_stack *stack, int c)
 	}
 	return (1);
 }
+
 void	add_data(t_storage **storage, t_storage *new_data)
 {
 	t_storage	*current;

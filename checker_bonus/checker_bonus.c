@@ -10,9 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 #include "checker_bonus.h"
-#include "ft_printf.h"
-#include "libft.h"
-#include <inttypes.h>
 
 static void	init_all(t_stack *a, t_stack *b, t_storage **s)
 {
@@ -42,33 +39,24 @@ static int	parse_args(int ac, char **av, t_stack *a)
 	return (0);
 }
 
+static int	free_error(t_stack *a, t_stack *b, t_storage *s)
+{
+	free_all(a, b, s);
+	ft_putstr_fd("Error\n", 2);
+	return (1);
+}
+
 int	main(int ac, char **av)
 {
 	t_stack		a;
 	t_stack		b;
 	t_storage	*s;
-	int			status;
 
 	if (ac < 2)
 		return (0);
 	init_all(&a, &b, &s);
-	if (parse_args(ac, av, &a) == -1)
-	{
-		free_all(&a, &b, s);
-		ft_putstr_fd("Error\n", 2);
-		return (1);
-	}
-	status = parser_input(&s);
-	while (status == 1)
-	{
-		status = parser_input(&s);
-		if (status == 0)
-		{
-			free_all(&a, &b, s);
-			ft_putstr_fd("Error\n", 2);
-			return (1);
-		}
-	}
+	if (parse_args(ac, av, &a) == -1 || !parser_input(&s))
+		return (free_error(&a, &b, s));
 	operations_executer_bonus(&a, &b, s);
 	if (is_sorted(&a) && b.size == 0)
 		ft_putstr_fd("OK", 1);

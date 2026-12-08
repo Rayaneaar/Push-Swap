@@ -3,7 +3,7 @@ BONUS_NAME = checker
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-CPPFLAGS = -Iinclude -Ilibft -Ilibft/ft_printf/include
+CPPFLAGS = -Iinclude -Ilibft -Ilibft/ft_printf/include -Ichecker_bonus -Ichecker_bonus/get_next_line
 
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
@@ -13,6 +13,7 @@ LIBFT_HEADERS = $(LIBFT_DIR)/libft.h \
 
 HEADERS = include/push_swap.h \
           checker_bonus/checker_bonus.h \
+          get_next_line/get_next_line.h \
           $(LIBFT_HEADERS)
 
 SRCS = src/benchmark/benchmark.c src/benchmark/benchmark_utils.c \
@@ -28,16 +29,17 @@ SRCS = src/benchmark/benchmark.c src/benchmark/benchmark_utils.c \
        src/sorting/sorting_optimizer.c
 
 BONUS = checker_bonus/checker_bonus.c \
-        checker_bonus/checker_utils_bonus.c \
-        checker_bonus/init_bonus.c \
-        checker_bonus/input_parser_bonus.c \
-        checker_bonus/node_utils_bonus.c \
-        checker_bonus/parse_number_bonus.c \
-        checker_bonus/operation_executer_bonus.c \
-        checker_bonus/swap_bonus.c \
-        checker_bonus/push_bonus.c \
-        checker_bonus/rotate_bonus.c \
-        checker_bonus/reverse_rotate_bonus.c
+        checker_bonus/utils/checker_utils_bonus.c \
+        checker_bonus/utils/init_bonus.c \
+        checker_bonus/parsing/input_parser_bonus.c \
+        checker_bonus/utils/node_utils_bonus.c \
+        checker_bonus/parsing/parse_number_bonus.c \
+        checker_bonus/operations/operation_executer_bonus.c \
+        checker_bonus/operations/swap_bonus.c \
+        checker_bonus/operations/push_bonus.c \
+        checker_bonus/operations/rotate_bonus.c \
+        checker_bonus/operations/reverse_rotate_bonus.c \
+        checker_bonus/get_next_line/get_next_line.c \
 
 OBJS = $(SRCS:.c=.o)
 BONUS_OBJS = $(BONUS:.c=.o)

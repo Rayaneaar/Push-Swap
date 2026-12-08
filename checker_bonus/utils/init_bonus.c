@@ -18,6 +18,7 @@ void	init_stack(t_stack *stack)
 	stack->tail = NULL;
 	stack->size = 0;
 }
+
 int	is_sorted(t_stack *stack)
 {
 	t_node	*curr;
