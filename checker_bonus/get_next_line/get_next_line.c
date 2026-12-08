@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "checker_bonus.h"
 
 static char	*free_stash(char **stash)
 {
@@ -27,7 +27,7 @@ static char	*fill_stash(int fd, char *read_buf, char *stash)
 	bytes_read = 1;
 	while (stash && !ft_strchr(stash, '\n') && bytes_read > 0)
 	{
-		bytes_read = read(fd, read_buf, BUFFER_SIZE);
+		bytes_read = read(fd, read_buf, 1024);
 		if (bytes_read == -1)
 			return (free_stash(&stash));
 		if (bytes_read == 0)
@@ -77,11 +77,11 @@ char	*get_next_line(int fd)
 	char		*line;
 	char		*read_buf;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (fd < 0 || 1024 <= 0)
 		return (NULL);
 	if (!stash)
 		stash = ft_strdup("");
-	read_buf = malloc((size_t)BUFFER_SIZE + 1);
+	read_buf = malloc(1024 + 1);
 	if (!read_buf)
 		return (free_stash(&stash));
 	stash = fill_stash(fd, read_buf, stash);

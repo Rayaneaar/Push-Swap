@@ -26,33 +26,26 @@ t_storage	*create_data(t_operation op)
 
 t_operation	get_operation(char *buff)
 {
-	t_operation	operation;
+	const char	*first[9] = {"sa\n", "sb\n", "ss\n", "pa\n", "pb\n", "ra\n",
+		"rb\n", "rr\n", NULL};
+	const char	*second[4] = {"rra\n", "rrb\n", "rrr\n", NULL};
+	int			i;
 
-	if (ft_strncmp(buff, "sa\n", 4) == 0)
-		operation = SA;
-	else if (ft_strncmp(buff, "sb\n", 4) == 0)
-		operation = SB;
-	else if (ft_strncmp(buff, "ss\n", 4) == 0)
-		operation = SS;
-	else if (ft_strncmp(buff, "pa\n", 4) == 0)
-		operation = PA;
-	else if (ft_strncmp(buff, "pb\n", 4) == 0)
-		operation = PB;
-	else if (ft_strncmp(buff, "ra\n", 4) == 0)
-		operation = RA;
-	else if (ft_strncmp(buff, "rb\n", 4) == 0)
-		operation = RB;
-	else if (ft_strncmp(buff, "rr\n", 4) == 0)
-		operation = RR;
-	else if (ft_strncmp(buff, "rra\n", 5) == 0)
-		operation = RRA;
-	else if (ft_strncmp(buff, "rrb\n", 5) == 0)
-		operation = RRB;
-	else if (ft_strncmp(buff, "rrr\n", 5) == 0)
-		operation = RRR;
-	else
-		operation = ERROR;
-	return (operation);
+	i = 0;
+	while (first[i])
+	{
+		if (ft_strncmp(buff, first[i], 3) == 0)
+			return (i);
+		i++;
+	}
+	i = 0;
+	while (second[i])
+	{
+		if (ft_strncmp(buff, second[i], 4) == 0)
+			return (i + 8);
+		i++;
+	}
+	return (ERROR);
 }
 
 int	parser_input(t_storage **s)

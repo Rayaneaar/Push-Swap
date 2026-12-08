@@ -14,7 +14,6 @@
 
 # define CHECKER_BONUS_H
 
-# include "get_next_line/get_next_line.h"
 # include "libft.h"
 # include <limits.h>
 # include <stdbool.h>
@@ -94,4 +93,6 @@ int						swap(t_stack *stack_a, t_stack *stack_b,
 
 void					operations_executer_bonus(t_stack *a, t_stack *b,
 							t_storage *s);
+
+char					*get_next_line(int fd);
 #endif

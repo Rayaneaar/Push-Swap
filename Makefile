@@ -13,7 +13,6 @@ LIBFT_HEADERS = $(LIBFT_DIR)/libft.h \
 
 HEADERS = include/push_swap.h \
           checker_bonus/checker_bonus.h \
-          get_next_line/get_next_line.h \
           $(LIBFT_HEADERS)
 
 SRCS = src/benchmark/benchmark.c src/benchmark/benchmark_utils.c \
