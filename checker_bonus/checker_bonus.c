@@ -6,12 +6,13 @@
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:31:05 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/08 16:35:46 by raaribou         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:21:11 by raaribou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "checker_bonus.h"
 #include "ft_printf.h"
 #include "libft.h"
+#include <inttypes.h>
 
 static void	init_all(t_stack *a, t_stack *b, t_storage **s)
 {
@@ -59,12 +60,14 @@ int	main(int ac, char **av)
 	}
 	status = parser_input(&s);
 	while (status == 1)
-		status = parser_input(&s);
-	if (status == 0)
 	{
-		free_all(&a, &b, s);
-		ft_putstr_fd("Error\n", 2);
-		return (1);
+		status = parser_input(&s);
+		if (status == 0)
+		{
+			free_all(&a, &b, s);
+			ft_putstr_fd("Error\n", 2);
+			return (1);
+		}
 	}
 	operations_executer_bonus(&a, &b, s);
 	if (is_sorted(&a) && b.size == 0)

@@ -6,7 +6,7 @@
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:31:01 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/08 14:51:07 by raaribou         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:29:25 by raaribou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	parser_input(t_storage **s)
 	if (b_read == -1)
 	{
 		free(buff);
-		ft_putstr_fd("error\n", 2);
+		ft_putstr_fd("Error\n", 2);
 		return (0);
 	}
 	if (b_read == 0)
@@ -80,7 +80,10 @@ int	parser_input(t_storage **s)
 	}
 	operation = get_operation(buff);
 	if (operation == ERROR)
+	{
+		free(buff);
 		return (0);
+	}
 	data = create_data(operation);
 	add_data(s, data);
 	free(buff);
