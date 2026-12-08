@@ -6,7 +6,7 @@
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:31:05 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/08 12:32:10 by raaribou         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:35:46 by raaribou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "checker_bonus.h"
@@ -41,20 +41,6 @@ static int	parse_args(int ac, char **av, t_stack *a)
 	return (0);
 }
 
-static void	print_ops(t_storage *s)
-{
-	t_storage	*curr;
-	static char	*names[] = {"sa\n", "sb\n", "ss\n", "pa\n", "pb\n", "ra\n",
-			"rb\n", "rr\n", "rra\n", "rrb\n", "rrr\n"};
-
-	curr = s;
-	while (curr)
-	{
-		ft_printf("op -> %s", names[curr->op]);
-		curr = curr->next;
-	}
-}
-
 int	main(int ac, char **av)
 {
 	t_stack		a;
@@ -80,7 +66,11 @@ int	main(int ac, char **av)
 		ft_putstr_fd("Error\n", 2);
 		return (1);
 	}
-	print_ops(s);
+	operations_executer_bonus(&a, &b, s);
+	if (is_sorted(&a) && b.size == 0)
+		ft_putstr_fd("OK", 1);
+	else
+		ft_putstr_fd("KO", 1);
 	free_all(&a, &b, s);
 	return (0);
 }

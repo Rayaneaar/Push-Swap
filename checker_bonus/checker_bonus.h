@@ -6,7 +6,7 @@
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:25:13 by raaribou          #+#    #+#             */
-/*   Updated: 2026/12/08 14:47:24 by raaribou         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:17:16 by raaribou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,4 +75,14 @@ int parse_numbers(t_stack *stack, char *argument);
 void storage_clear(t_storage *storage);
 
 int parser_input(t_storage **s);
+
+int push(t_stack *stack_a, t_stack *stack_b, t_operation op);
+
+int reverse_rotate(t_stack *stack_a, t_stack *stack_b, t_operation op);
+
+int rotate(t_stack *stack_a, t_stack *stack_b, t_operation op);
+
+int swap(t_stack *stack_a, t_stack *stack_b, t_operation op);
+
+void operations_executer_bonus(t_stack *a, t_stack *b, t_storage *s);
 #endif

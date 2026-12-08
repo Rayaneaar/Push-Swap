@@ -13,7 +13,9 @@ SRCS = src/benchmark/benchmark.c src/benchmark/benchmark_utils.c src/main.c src/
 
 BONUS = checker_bonus/checker_bonus.c checker_bonus/checker_utils_bonus.c \
         checker_bonus/init_bonus.c checker_bonus/input_parser_bonus.c \
-        checker_bonus/node_utils_bonus.c checker_bonus/parse_number_bonus.c
+        checker_bonus/node_utils_bonus.c checker_bonus/parse_number_bonus.c \
+		checker_bonus/operation_executer_bonus.c checker_bonus/swap_bonus.c checker_bonus/push_bonus.c \
+ 		checker_bonus/rotate_bonus.c  checker_bonus/reverse_rotate_bonus.c 
 
 OBJS = $(SRCS:.c=.o)
 BONUS_OBJS = $(BONUS:.c=.o)
