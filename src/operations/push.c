@@ -37,12 +37,14 @@ int	push(t_stack *stack_a, t_stack *stack_b, t_operation op, t_hist *history)
 		return (0);
 	if (op == PA)
 	{
-		record_move(history, op);
+		if (record_move(history, op) == -1)
+			return (-1);
 		return (push_handler(stack_b, stack_a));
 	}
 	else if (op == PB)
 	{
-		record_move(history, op);
+		if (record_move(history, op) == -1)
+			return (-1);
 		return (push_handler(stack_a, stack_b));
 	}
 	else

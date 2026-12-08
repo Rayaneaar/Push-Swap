@@ -30,17 +30,20 @@ int	rotate(t_stack *stack_a, t_stack *stack_b, t_operation op, t_hist *history)
 {
 	if (op == RA)
 	{
-		record_move(history, op);
+		if (record_move(history, op) == -1)
+			return (-1);
 		return (handle_rotate(stack_a));
 	}
 	else if (op == RB)
 	{
-		record_move(history, op);
+		if (record_move(history, op) == -1)
+			return (-1);
 		return (handle_rotate(stack_b));
 	}
 	else if (op == RR)
 	{
-		record_move(history, op);
+		if (record_move(history, op) == -1)
+			return (-1);
 		handle_rotate(stack_a);
 		handle_rotate(stack_b);
 		return (1);

@@ -82,6 +82,8 @@ int	parse_numbers(t_stack *stack, char *argument)
 		if (success == -1 || is_dup(stack, number) == -1)
 			return (-1);
 		new_node = create_new_node(number);
+		if (!new_node)
+			return (-1);
 		add_back(stack, new_node);
 	}
 	return (1);

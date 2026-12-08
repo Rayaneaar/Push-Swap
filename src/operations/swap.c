@@ -30,17 +30,20 @@ int	swap(t_stack *stack_a, t_stack *stack_b, t_operation op, t_hist *history)
 		return (0);
 	if (op == SA)
 	{
-		record_move(history, op);
+		if (record_move(history, op) == -1)
+			return (-1);
 		return (swap_handler(stack_a));
 	}
 	else if (op == SB)
 	{
-		record_move(history, op);
+		if (record_move(history, op) == -1)
+			return (-1);
 		return (swap_handler(stack_b));
 	}
 	else if (op == SS)
 	{
-		record_move(history, op);
+		if (record_move(history, op) == -1)
+			return (-1);
 		swap_handler(stack_a);
 		swap_handler(stack_b);
 		return (1);

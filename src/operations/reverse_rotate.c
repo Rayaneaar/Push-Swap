@@ -31,17 +31,20 @@ int	reverse_rotate(t_stack *stack_a, t_stack *stack_b, t_operation op,
 {
 	if (op == RRA)
 	{
-		record_move(history, op);
+		if (record_move(history, op) == -1)
+			return (-1);
 		return (handle_reverse_rotate(stack_a));
 	}
 	else if (op == RRB)
 	{
-		record_move(history, op);
+		if (record_move(history, op) == -1)
+			return (-1);
 		return (handle_reverse_rotate(stack_b));
 	}
 	else if (op == RRR)
 	{
-		record_move(history, op);
+		if (record_move(history, op) == -1)
+			return (-1);
 		handle_reverse_rotate(stack_a);
 		handle_reverse_rotate(stack_b);
 		return (1);
