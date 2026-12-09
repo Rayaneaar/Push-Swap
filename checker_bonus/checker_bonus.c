@@ -59,9 +59,9 @@ int	main(int ac, char **av)
 		return (free_error(&a, &b, s));
 	operations_executer_bonus(&a, &b, s);
 	if (is_sorted(&a) && b.size == 0)
-		ft_putstr_fd("OK", 1);
+		ft_putstr_fd("OK\n", 1);
 	else
-		ft_putstr_fd("KO", 1);
+		ft_putstr_fd("KO\n", 1);
 	free_all(&a, &b, s);
 	return (0);
 }
